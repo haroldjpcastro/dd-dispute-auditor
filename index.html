@@ -162,12 +162,6 @@
     html {
       background-color: #060A08;
       background-color: var(--bg-base);
-      background-image:
-        linear-gradient(to bottom, var(--bg-base) 0%, transparent 96px),
-        linear-gradient(to top, var(--bg-base) 0%, transparent 140px),
-        radial-gradient(circle at 14% 12%, var(--ambient-glow-1) 0%, transparent 46%),
-        radial-gradient(circle at 86% 68%, var(--ambient-glow-2) 0%, transparent 44%);
-      background-repeat: no-repeat;
       scroll-behavior: smooth;
     }
 
@@ -187,7 +181,14 @@
     }
 
     body {
-      background: transparent;
+      background-color: #060A08;
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(to bottom, var(--bg-base) 0%, transparent 96px),
+        linear-gradient(to top, var(--bg-base) 0%, transparent 140px),
+        radial-gradient(circle at 14% 12%, var(--ambient-glow-1) 0%, transparent 46%),
+        radial-gradient(circle at 86% 68%, var(--ambient-glow-2) 0%, transparent 44%);
+      background-repeat: no-repeat;
       color: var(--text-main);
       font-family: var(--font-body);
       font-size: 14px;
@@ -365,6 +366,39 @@
     .btn-icon-only {
       width: 38px;
       padding: 0;
+    }
+
+    @media (max-width: 560px) {
+      .trust-pill { border-radius: 14px; line-height: 1.35; }
+    }
+
+    /* iOS Safari auto-zoom prevention (>=16px) & Apple HIG 44x44px touch targets */
+    @media (max-width: 1024px) {
+      input, select, textarea,
+      input[type="date"],
+      input[type="time"],
+      input[type="datetime-local"] {
+        font-size: 16px !important;
+      }
+      .topbar-actions .btn,
+      .topbar-actions .btn-sm,
+      .btn-icon-only {
+        min-height: 44px;
+        min-width: 44px;
+      }
+      .tier-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr) 44px;
+      }
+      .tier-row .btn-danger {
+        min-height: 44px !important;
+        min-width: 44px !important;
+      }
+      .seg-btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0 10px;
+      }
+      .check-row { min-height: 44px; }
     }
 
     @media (max-width: 480px) {
