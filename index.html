@@ -36,7 +36,7 @@
   <meta property="og:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="D&amp;D Free-Time Clock &amp; 46 CFR Part 541 / UIIA Dispute Builder">
-  <meta name="twitter:description" content="Deterministic free-time clock, 17-point FMC 46 CFR §541.6 audit, NVOCC/UIIA branching, and formal PDF dispute builder.">
+  <meta name="twitter:description" content="Deterministic free-time clock, 20-point FMC 46 CFR §541.6 audit, NVOCC/UIIA branching, and formal PDF dispute builder.">
   <meta name="twitter:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
   <script type="application/ld+json">
   {
@@ -1012,6 +1012,12 @@
       background: var(--rose-soft);
     }
 
+    .audit-pill.is-incomplete {
+      color: var(--accent-amber);
+      border-color: rgba(245, 158, 11, 0.35);
+      background: var(--amber-soft);
+    }
+
     .audit-item {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
@@ -1023,6 +1029,7 @@
 
     .audit-item:last-child { border-bottom: none; }
     .audit-item.is-defect { background: rgba(244, 63, 94, 0.055); }
+    .audit-item.is-unreviewed { background: rgba(245, 158, 11, 0.035); }
     .audit-item.is-na { opacity: 0.56; }
 
     @media (max-width: 600px) {
@@ -1089,10 +1096,33 @@
       color: var(--accent-rose);
     }
 
+    .seg-btn.active-unreviewed {
+      background: var(--amber-soft);
+      color: var(--accent-amber);
+    }
+
     .seg-btn.active-na {
       background: var(--bg-subcard);
       color: var(--text-dim);
     }
+
+    .sample-banner {
+      display: none;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: var(--amber-soft);
+      color: var(--accent-amber);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .sample-banner.is-visible { display: block; }
 
     /* Operational triggers grid */
     .triggers-grid {
@@ -1482,6 +1512,20 @@
         padding-top: 6px;
         margin-top: 8px;
       }
+      .print-sample-watermark {
+        display: none;
+        border: 1.5px solid #B45309;
+        background: #FEF3C7;
+        color: #92400E;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 8.5pt;
+        font-weight: 700;
+        text-align: center;
+        padding: 4px 8px;
+        margin-bottom: 10px;
+        letter-spacing: 0.05em;
+      }
+      .print-sample-watermark.is-visible { display: block; }
     }
   </style>
 </head>
@@ -1570,7 +1614,7 @@
         <button type="button" class="regime-btn" data-regime="fmc_nvocc" role="radio" aria-checked="false">
           <div class="regime-btn-kicker">Regime A · Pass-Through</div>
           <div class="regime-btn-title">NVOCC Pass-Through (§541.7(b))</div>
-          <div class="regime-btn-note">NVOCC re-billing D&amp;D charges. 30-day issuance clock anchors to when NVOCC received the underlying invoice.</div>
+          <div class="regime-btn-note">NVOCC re-billing D&amp;D charges. 30-day issuance clock anchors to the underlying carrier/MTO invoice issue date.</div>
         </button>
 
         <button type="button" class="regime-btn" data-regime="uiia_motor" role="radio" aria-checked="false">
@@ -1701,13 +1745,13 @@
         </div>
 
         <div class="field" id="nvoccAnchorWrap" style="display:none;">
-          <label for="inpNvoccReceivedDate">Date NVOCC Received Underlying Carrier Invoice (§541.7(b) Anchor)</label>
+          <label for="inpNvoccReceivedDate">Underlying Carrier / MTO Invoice Issue Date (§541.7(b) Anchor)</label>
           <input type="date" id="inpNvoccReceivedDate">
         </div>
 
         <div class="field" id="uiiaWindowWrap" style="display:none;">
-          <label for="inpUiiaWindow">UIIA / EP Addendum Billing Window (days, editable 30–60+)</label>
-          <input type="number" id="inpUiiaWindow" min="15" max="120" step="1" value="45">
+          <label for="inpUiiaWindow">UIIA / EP Addendum Billing Window (days; IANA standard: 60d)</label>
+          <input type="number" id="inpUiiaWindow" min="15" max="120" step="1" value="60">
         </div>
 
         <div class="form-grid-2">
@@ -1748,8 +1792,8 @@
         <div class="section-head">
           <div>
             <span class="step-badge" id="checklistStepBadge">Step 3 · 46 CFR §541.6 Audit</span>
-            <h2 class="card-title" id="checklistTitle">17-Point Statutory Invoice Defect Checklist</h2>
-            <p class="card-desc" id="checklistDesc">Under 46 CFR §541.5, omission of any mandatory element eliminates the billed party&rsquo;s obligation to pay the charge.</p>
+            <h2 class="card-title" id="checklistTitle">20-Point Statutory Invoice Defect Checklist</h2>
+            <p class="card-desc" id="checklistDesc">20 §541.6 sub-clauses across 5 groups (19 active for imports, 18 active for exports). Under 46 CFR §541.5, omission of a mandatory element may provide statutory dispute grounds.</p>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" class="btn btn-sm" id="btnMarkAllPass">Mark All Pass</button>
@@ -1849,6 +1893,7 @@
 
       <div class="letter-grid">
         <div class="letter-paper">
+          <div class="sample-banner" id="sampleLetterBanner">SAMPLE — NOT FOR SUBMISSION</div>
           <pre id="disputeLetterPre"></pre>
         </div>
         <aside class="side-checklist">
@@ -1893,6 +1938,7 @@
 
     <!-- Print-Only PDF Sheet -->
     <section class="print-only print-sheet" id="printSheet" aria-hidden="true">
+      <div class="print-sample-watermark" id="printSampleWatermark">SAMPLE DATA — NOT FOR SUBMISSION</div>
       <div class="print-header">
         <div>
           <h1 id="printTitle">Formal Demurrage &amp; Detention Dispute Notice</h1>
@@ -2055,6 +2101,7 @@
       const STORAGE_KEY = 'dd_audit_cases_v1';
       let state = {
         regime: 'fmc_bco',
+        isSample: false,
         tiers: [
           { from: 1, to: 4, rate: 175 },
           { from: 5, to: '', rate: 275 }
@@ -2066,11 +2113,12 @@
         batchResults: []
       };
 
-      function initDefaultChecks() {
-        FMC_GROUPS.forEach(g => g.items.forEach(item => { state.checks[item.id] = 'pass'; }));
-        UIIA_GROUPS.forEach(g => g.items.forEach(item => { state.checks[item.id] = 'pass'; }));
+      function initDefaultChecks(defaultVal) {
+        const val = defaultVal || 'unreviewed';
+        FMC_GROUPS.forEach(g => g.items.forEach(item => { state.checks[item.id] = val; }));
+        UIIA_GROUPS.forEach(g => g.items.forEach(item => { state.checks[item.id] = val; }));
       }
-      initDefaultChecks();
+      initDefaultChecks('unreviewed');
 
       /* ================= PURE UTC DATE MATH ================= */
       function parseDateUTC(iso) {
@@ -2166,14 +2214,30 @@
         return { total, breakdown, lastRate };
       }
 
+      const usdFormatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const usdShortFormatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
       function fmtMoney(n) {
         const val = Number(n) || 0;
-        return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return usdFormatter.format(Object.is(val, -0) ? 0 : val);
       }
 
       function fmtMoneyShort(n) {
         const val = Number(n) || 0;
-        return '$' + val.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(val) ? 0 : 2, maximumFractionDigits: 2 });
+        return Number.isInteger(val) ? usdShortFormatter.format(Object.is(val, -0) ? 0 : val) : fmtMoney(val);
+      }
+
+      function fmtSignedMoney(n) {
+        const val = Number(n) || 0;
+        if (Math.abs(val) < 0.005) return '$0.00';
+        return (val > 0 ? '+' : '') + usdFormatter.format(val);
+      }
+
+      function csvSafeCell(v) {
+        const s = String(v ?? '');
+        const needsNeutralize = typeof v !== 'number' && /^[=+\-@\t\r]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s.trim());
+        const safe = needsNeutralize ? "'" + s : s;
+        return `"${safe.replace(/"/g, '""')}"`;
       }
 
       function isApplicableItem(item, chargeType) {
@@ -2244,44 +2308,55 @@
         document.getElementById('checklistStepBadge').textContent = isUiia ? 'Step 3 · UIIA Section E.6 Audit' : 'Step 3 · 46 CFR §541.6 Audit';
         document.getElementById('checklistTitle').textContent = isUiia
           ? 'Contractual UIIA Section E.6 & EP Addendum Checklist'
-          : '17-Point Statutory Invoice Defect Checklist';
+          : '20-Point Statutory Invoice Defect Checklist';
         document.getElementById('checklistDesc').innerHTML = isUiia
           ? 'Contractual equipment-provider audit checks. Verify exact terms against your governing EP Addendum at <a href="https://uiia.intermodal.org/" target="_blank" rel="noopener noreferrer" style="color:var(--emerald-bright);">uiia.intermodal.org</a>.'
-          : 'Under <strong>46 CFR §541.5</strong>, omission of any required minimum data element under §541.6 eliminates the billed party&rsquo;s obligation to pay the charge.';
+          : '20 §541.6 sub-clauses across 5 groups (19 active for imports, 18 active for exports). Under <strong>46 CFR §541.5</strong>, omission of a mandatory element may provide statutory dispute grounds.';
 
         const container = document.getElementById('checklistContainer');
         container.innerHTML = '';
 
         groups.forEach(group => {
           let defectCount = 0;
+          let passCount = 0;
+          let unreviewedCount = 0;
           let applicableCount = 0;
           group.items.forEach(item => {
             if (!isApplicableItem(item, chargeType)) return;
             applicableCount++;
-            const val = state.checks[item.id] || 'pass';
+            const val = state.checks[item.id] || 'unreviewed';
             if (val === 'missing' || val === 'inaccurate') defectCount++;
+            else if (val === 'pass') passCount++;
+            else unreviewedCount++;
           });
+
+          const pillClass = defectCount > 0 ? 'has-defect' : (unreviewedCount > 0 ? 'is-incomplete' : '');
+          const pillText = defectCount > 0
+            ? `${defectCount} defect${defectCount > 1 ? 's' : ''}`
+            : (unreviewedCount > 0 ? `${passCount}/${applicableCount} reviewed` : `${applicableCount}/${applicableCount} pass`);
 
           const gEl = document.createElement('div');
           gEl.className = 'audit-group';
           gEl.innerHTML = `
             <div class="audit-group-head">
               <span class="audit-group-title">${group.title}</span>
-              <span class="audit-pill ${defectCount > 0 ? 'has-defect' : ''}">
-                ${defectCount > 0 ? `${defectCount} defect${defectCount > 1 ? 's' : ''}` : `${applicableCount}/${applicableCount} pass`}
-              </span>
+              <span class="audit-pill ${pillClass}">${pillText}</span>
             </div>
           `;
 
           group.items.forEach(item => {
             const applicable = isApplicableItem(item, chargeType);
-            const cur = applicable ? (state.checks[item.id] || 'pass') : 'na';
+            const cur = applicable ? (state.checks[item.id] || 'unreviewed') : 'na';
             const row = document.createElement('div');
-            row.className = 'audit-item' + (cur === 'missing' || cur === 'inaccurate' ? ' is-defect' : '') + (!applicable ? ' is-na' : '');
+            row.className = 'audit-item'
+              + (cur === 'missing' || cur === 'inaccurate' ? ' is-defect' : '')
+              + (cur === 'unreviewed' ? ' is-unreviewed' : '')
+              + (!applicable ? ' is-na' : '');
 
             const togglesHtml = applicable
               ? `
                 <div class="seg-toggle" role="group" aria-label="${item.ref} status">
+                  <button type="button" class="seg-btn ${cur === 'unreviewed' ? 'active-unreviewed' : ''}" data-chk="${item.id}" data-val="unreviewed" title="Not reviewed yet">N/R</button>
                   <button type="button" class="seg-btn ${cur === 'pass' ? 'active-pass' : ''}" data-chk="${item.id}" data-val="pass">PASS</button>
                   <button type="button" class="seg-btn ${cur === 'missing' ? 'active-missing' : ''}" data-chk="${item.id}" data-val="missing">MISSING</button>
                   <button type="button" class="seg-btn ${cur === 'inaccurate' ? 'active-inaccurate' : ''}" data-chk="${item.id}" data-val="inaccurate">INACC.</button>
@@ -2365,17 +2440,17 @@
           callout.innerHTML = '<strong>FMC 46 CFR Part 541 (§541.5–§541.8) Active:</strong> Ocean carriers &amp; MTOs must issue invoices within <strong>30 calendar days</strong> of the last accrual date (<strong>§541.7(a)</strong>) with all required §541.6 elements. <em>2025 Legal Update:</em> 46 CFR §541.4 was vacated Sept 23, 2025 and removed Dec 29, 2025—all other Part 541 rules remain in force, including §541.6(a)(4).';
           document.getElementById('kpiClockLabel').textContent = 'Issuance Clock (§541.7(a))';
           document.getElementById('lblDisputeDeadline').textContent = '§541.8(a) Dispute Due';
-          document.getElementById('lblResolutionDeadline').textContent = '§541.8(b) Resolution Due';
+          document.getElementById('lblResolutionDeadline').textContent = '§541.8(b) Resolution Clock';
         } else if (regime === 'fmc_nvocc') {
-          callout.innerHTML = '<strong>NVOCC Pass-Through (§541.7(b)) Active:</strong> An NVOCC must issue its invoice within <strong>30 calendar days of receiving the underlying carrier/terminal invoice</strong>—not the last accrual date. Enter the underlying receipt date below.';
+          callout.innerHTML = '<strong>NVOCC Pass-Through (§541.7(b)) Active:</strong> Under 46 CFR §541.7(b), an NVOCC must issue its invoice within <strong>30 calendar days of the underlying carrier/MTO invoice issue date</strong>—not the last accrual date or date received. Enter the underlying invoice issue date below.';
           document.getElementById('kpiClockLabel').textContent = 'NVOCC Clock (§541.7(b))';
           document.getElementById('lblDisputeDeadline').textContent = '§541.8(a) Dispute Due';
-          document.getElementById('lblResolutionDeadline').textContent = '§541.8(b) Resolution Due';
+          document.getElementById('lblResolutionDeadline').textContent = '§541.8(b) Resolution Clock';
         } else {
-          callout.innerHTML = '<strong>UIIA Section E.6 (Contractual) Active:</strong> Following removal of §541.4, equipment-provider billing of motor carriers is governed contractually by UIIA and the EP Addendum (<em>not</em> FMC statutory voidance). Typical defaults: 2–4 working free days for containers, <strong>0 free days for chassis</strong>, 30-day written dispute window (UIIA E.6.f).';
+          callout.innerHTML = '<strong>UIIA Section E.6 (Contractual) Active:</strong> Following removal of §541.4, equipment-provider billing of motor carriers is governed contractually by UIIA and the EP Addendum (<em>not</em> FMC statutory voidance). IANA lists <strong>60 days</strong> as the standard billing window unless a verified EP Addendum specifies a shorter period. Typical defaults: 2–4 working free days for containers, <strong>0 free days for chassis</strong>, 30-day written dispute window (UIIA E.6.f).';
           document.getElementById('kpiClockLabel').textContent = 'UIIA / EP Billing Window';
           document.getElementById('lblDisputeDeadline').textContent = 'UIIA E.6(f) Dispute Due';
-          document.getElementById('lblResolutionDeadline').textContent = 'Suggested Response Due';
+          document.getElementById('lblResolutionDeadline').textContent = 'Response Target';
         }
 
         renderChecklist();
@@ -2404,9 +2479,10 @@
           returnDate: document.getElementById('inpReturnDate').value,
           isOpen: document.getElementById('chkOpenContainer').checked,
           nvoccReceivedDate: document.getElementById('inpNvoccReceivedDate').value,
-          uiiaWindow: parseInt(document.getElementById('inpUiiaWindow').value, 10) || 45,
+          uiiaWindow: parseInt(document.getElementById('inpUiiaWindow').value, 10) || 60,
           invoiceDate: document.getElementById('inpInvoiceDate').value,
           billedAmount: parseFloat(document.getElementById('inpBilledAmount').value) || 0,
+          isSample: state.isSample,
           tiers: JSON.parse(JSON.stringify(state.tiers)),
           checks: { ...state.checks },
           triggers: { ...state.triggers }
@@ -2435,40 +2511,61 @@
         let clockAnchorLabel = '';
         let clockLimit = 30;
         if (snap.regime === 'fmc_bco') {
-          clockAnchorDate = endDate;
+          clockAnchorDate = snap.isOpen ? null : endDate;
           clockAnchorLabel = 'Last Accrual / Return Date';
           clockLimit = 30;
         } else if (snap.regime === 'fmc_nvocc') {
           clockAnchorDate = parseDateUTC(snap.nvoccReceivedDate);
-          clockAnchorLabel = 'Date NVOCC Received Underlying Invoice';
+          clockAnchorLabel = 'Underlying Carrier / MTO Invoice Issue Date';
           clockLimit = 30;
         } else {
-          clockAnchorDate = endDate;
+          clockAnchorDate = snap.isOpen ? null : endDate;
           clockAnchorLabel = 'Interchange / Return Date';
-          clockLimit = snap.uiiaWindow || 45;
+          clockLimit = snap.uiiaWindow || 60;
         }
 
         const invDate = parseDateUTC(snap.invoiceDate);
         let issuanceDays = null;
         let isLateIssuance = false;
+        let isPreAccrual = false;
         if (invDate && clockAnchorDate) {
-          issuanceDays = diffDaysUTC(invDate, clockAnchorDate);
-          isLateIssuance = issuanceDays > clockLimit;
+          const rawDiff = diffDaysUTC(invDate, clockAnchorDate);
+          if (rawDiff < 0) {
+            isPreAccrual = true;
+            issuanceDays = rawDiff;
+            isLateIssuance = false;
+          } else {
+            issuanceDays = rawDiff;
+            isLateIssuance = issuanceDays > clockLimit;
+          }
         }
 
         const disputeDue = invDate ? formatDateUTC(addDaysUTC(invDate, 30)) : '—';
-        const resolutionDue = formatDateUTC(addDaysUTC(todayUTC(), 30));
+        const resolutionDue = isUiia ? '30d (verify addendum)' : '30d from receipt';
 
-        // Checklist defects
+        // Checklist defects & unreviewed count
         const groups = isUiia ? UIIA_GROUPS : FMC_GROUPS;
         const defects = [];
+        let unreviewedCount = 0;
+        let applicableCount = 0;
         groups.forEach(g => g.items.forEach(item => {
           if (!isApplicableItem(item, snap.chargeType)) return;
-          const st = snap.checks[item.id] || 'pass';
+          applicableCount++;
+          const st = snap.checks[item.id] || 'unreviewed';
           if (st === 'missing' || st === 'inaccurate') {
             defects.push({ ref: item.ref, label: item.label, status: st.toUpperCase() });
+          } else if (st === 'unreviewed') {
+            unreviewedCount++;
           }
         }));
+
+        // Track missing required facts so incomplete cases are never certified Compliant
+        const missingFacts = [];
+        if (!snap.startDate) missingFacts.push('Start date');
+        if (!snap.isOpen && !snap.returnDate) missingFacts.push('Return / Gate-In date');
+        if (!snap.invoiceDate) missingFacts.push('Invoice issue date');
+        if (snap.regime === 'fmc_nvocc' && !snap.nvoccReceivedDate) missingFacts.push('Underlying carrier invoice issue date (§541.7(b))');
+        if (unreviewedCount > 0) missingFacts.push(`${unreviewedCount} unreviewed checklist item${unreviewedCount > 1 ? 's' : ''}`);
 
         const activeTriggers = DEFENSE_TRIGGERS.filter(t => snap.triggers[t.id]);
 
@@ -2480,30 +2577,39 @@
         let undisputedAmount = snap.billedAmount;
         let disputedAmount = 0;
 
-        if (!snap.startDate && snap.billedAmount === 0) {
-          verdictType = 'pass';
-          verdictKicker = 'Audit Status · Ready';
-          verdictHeadline = 'Select Regime or Load Sample';
-          verdictDetail = 'Click "Load Sample Void Invoice" above to run a complete 46 CFR §541.6 & §541.7(a) audit instantly.';
+        if (!snap.startDate && snap.billedAmount === 0 && !snap.invoiceDate) {
+          verdictType = 'caution';
+          verdictKicker = 'Audit Status · Not Started';
+          verdictHeadline = 'Enter Invoice Details or Load Sample';
+          verdictDetail = 'Checklist defaults to Not Reviewed (N/R). Load a sample or complete required dates and §541.6 checks.';
           undisputedAmount = 0;
           disputedAmount = 0;
         } else if (!isUiia) {
-          const isStatutoryVoid = defects.length > 0 || isLateIssuance;
-          if (isStatutoryVoid) {
+          const hasStatutoryGrounds = defects.length > 0 || isLateIssuance;
+          if (hasStatutoryGrounds) {
             verdictType = 'void';
-            verdictKicker = 'FMC 46 CFR Part 541 · Statutory Defect Flagged';
-            verdictHeadline = 'STATUTORY VOID — $0 Legal Obligation Basis';
+            verdictKicker = 'FMC 46 CFR Part 541 · Potential Dispute Grounds';
+            verdictHeadline = 'Potential Statutory Dispute Grounds';
             const reasons = [];
             if (isLateIssuance) reasons.push(`${snap.regime === 'fmc_nvocc' ? '§541.7(b)' : '§541.7(a)'} late issuance (Day ${issuanceDays} > 30)`);
             if (defects.length) reasons.push(`${defects.length} §541.6 defect${defects.length > 1 ? 's' : ''}`);
-            verdictDetail = `Audit flags: ${reasons.join(' + ')}. Under §541.5 / §541.7, billed party may contest full obligation.`;
+            const dualNote = variance > 0.01 ? ` (${fmtSignedMoney(variance)} rate/day overcharge even aside from statutory dispute grounds)` : '';
+            const missingNote = missingFacts.length ? ` Still review: ${missingFacts.join(', ')}.` : '';
+            verdictDetail = `Audit flags: ${reasons.join(' + ')}.${dualNote} Review against governing tariff/contract before disputing full billed amount.${missingNote}`;
             undisputedAmount = 0;
             disputedAmount = snap.billedAmount;
+          } else if (missingFacts.length > 0) {
+            verdictType = 'caution';
+            verdictKicker = 'FMC 46 CFR Part 541 · Incomplete Review';
+            verdictHeadline = 'Insufficient Information — Review Incomplete';
+            verdictDetail = `Cannot certify compliance yet. Missing or pending: ${missingFacts.join(', ')}.`;
+            undisputedAmount = 0;
+            disputedAmount = variance > 0.01 ? variance : 0;
           } else if (Math.abs(variance) > 0.01 || activeTriggers.length > 0) {
             verdictType = 'caution';
             verdictKicker = 'FMC 46 CFR Part 541 · Rate / Performance Dispute';
-            verdictHeadline = activeTriggers.length > 0 ? '§545.5 Mitigation Dispute Flagged' : 'Rate Variance Detected';
-            verdictDetail = `Invoice passes §541.6 & §541.7 timing checks, but ${activeTriggers.length > 0 ? `${activeTriggers.length} §545.5 trigger(s)` : 'tiered math variance'} should be disputed.`;
+            verdictHeadline = activeTriggers.length > 0 ? '§545.5 Mitigation Dispute Grounds' : 'Rate Variance Detected';
+            verdictDetail = `Timing and §541.6 checks marked PASS, but ${activeTriggers.length > 0 ? `${activeTriggers.length} §545.5 trigger(s)` : 'tiered math variance'} should be reviewed for dispute.`;
             if (activeTriggers.length > 0) {
               undisputedAmount = 0;
               disputedAmount = snap.billedAmount;
@@ -2513,9 +2619,9 @@
             }
           } else {
             verdictType = 'pass';
-            verdictKicker = 'FMC 46 CFR Part 541 · Compliant';
-            verdictHeadline = 'No Statutory Defects Flagged';
-            verdictDetail = 'Invoice appears timely and contains all required §541.6 elements matching recomputed tiered rates.';
+            verdictKicker = 'FMC 46 CFR Part 541 · Audit Complete';
+            verdictHeadline = 'No Defects Flagged (User-Reviewed)';
+            verdictDetail = `All ${applicableCount} applicable §541.6 items marked PASS, timing within 30 days, and tiered total matches billed amount.`;
             undisputedAmount = snap.billedAmount;
             disputedAmount = 0;
           }
@@ -2523,14 +2629,15 @@
           // Regime B: UIIA Contractual
           if (defects.length > 0 || isLateIssuance || activeTriggers.length > 0 || variance > 0.01) {
             verdictType = 'caution';
-            verdictKicker = 'UIIA Section E.6 · Contractual Dispute';
-            verdictHeadline = `${defects.length + (isLateIssuance ? 1 : 0) + activeTriggers.length} Contractual Issue(s) Flagged`;
+            verdictKicker = 'UIIA Section E.6 · Potential Contractual Dispute';
+            verdictHeadline = 'Potential Contractual Dispute Grounds';
             const parts = [];
-            if (isLateIssuance) parts.push(`issued Day ${issuanceDays} (exceeds ${clockLimit}d EP Addendum window)`);
+            if (isLateIssuance) parts.push(`issued Day ${issuanceDays} (exceeds ${clockLimit}d window)`);
             if (defects.length) parts.push(`${defects.length} addendum check(s) flagged`);
-            if (variance > 0.01) parts.push(`${fmtMoney(variance)} rate variance`);
+            if (variance > 0.01) parts.push(`${fmtSignedMoney(variance)} rate variance`);
             if (activeTriggers.length) parts.push(`${activeTriggers.length} operational trigger(s)`);
-            verdictDetail = `Contractual grounds (not FMC statutory voidance): ${parts.join('; ')}. Verify EP Addendum at uiia.org.`;
+            const missingNote = missingFacts.length ? ` Pending: ${missingFacts.join(', ')}.` : '';
+            verdictDetail = `Contractual grounds (not FMC statutory rules): ${parts.join('; ')}. Verify EP Addendum at uiia.org.${missingNote}`;
             if (defects.length > 0 || isLateIssuance || activeTriggers.length > 0) {
               undisputedAmount = 0;
               disputedAmount = snap.billedAmount;
@@ -2538,11 +2645,18 @@
               undisputedAmount = Math.min(snap.billedAmount, chargeCalc.total);
               disputedAmount = Math.max(0, snap.billedAmount - chargeCalc.total);
             }
+          } else if (missingFacts.length > 0) {
+            verdictType = 'caution';
+            verdictKicker = 'UIIA Section E.6 · Incomplete Review';
+            verdictHeadline = 'Insufficient Information — Review Incomplete';
+            verdictDetail = `Cannot confirm alignment yet. Missing or pending: ${missingFacts.join(', ')}.`;
+            undisputedAmount = 0;
+            disputedAmount = 0;
           } else {
             verdictType = 'pass';
-            verdictKicker = 'UIIA Section E.6 · Verified';
-            verdictHeadline = 'No Contractual Discrepancies';
-            verdictDetail = 'Charges align with entered EP Addendum free-time, billing window, and daily rate inputs.';
+            verdictKicker = 'UIIA Section E.6 · Review Complete';
+            verdictHeadline = 'No Contractual Discrepancies Flagged';
+            verdictDetail = 'All checks marked PASS and entered charges align with EP Addendum free-time, billing window, and rate inputs.';
             undisputedAmount = snap.billedAmount;
             disputedAmount = 0;
           }
@@ -2562,6 +2676,10 @@
           clockLimit,
           issuanceDays,
           isLateIssuance,
+          isPreAccrual,
+          missingFacts,
+          unreviewedCount,
+          applicableCount,
           disputeDue,
           resolutionDue,
           defects,
@@ -2584,6 +2702,10 @@
             : 'UIIA Section E.6 & Governing Equipment Provider Addendum (Contractual Dispute)';
 
         const lines = [];
+        if (snap.isSample) {
+          lines.push('=== SAMPLE DATA — NOT FOR SUBMISSION ===');
+          lines.push('');
+        }
         lines.push(`Date: ${today}`);
         lines.push(`To: ${snap.billingParty || '[Billing Party / Carrier / Equipment Provider]'} — Demurrage & Detention Dispute Desk`);
         lines.push(`From: ${snap.billedParty || '[Billed Party / Consignee / Motor Carrier]'}`);
@@ -2607,19 +2729,24 @@
         }
         lines.push(`   • Recomputed Charge: ${fmtMoney(res.recomputed)}`);
         lines.push(`   • Invoiced / Billed Amount: ${fmtMoney(snap.billedAmount)}`);
-        lines.push(`   • Rate Variance: ${res.variance >= 0 ? '+' : ''}${fmtMoney(res.variance)}`);
+        lines.push(`   • Rate Variance: ${fmtSignedMoney(res.variance)}`);
         lines.push(`   • Undisputed Amount: ${fmtMoney(res.undisputedAmount)}`);
         lines.push(`   • Disputed Amount: ${fmtMoney(res.disputedAmount)}`);
         lines.push('');
 
         if (!res.isUiia) {
+          const cite = snap.regime === 'fmc_nvocc' ? '46 CFR §541.7(b)' : '46 CFR §541.7(a)';
           lines.push('2. STATUTORY AUDIT FINDINGS (46 CFR PART 541)');
-          if (res.isLateIssuance) {
-            const cite = snap.regime === 'fmc_nvocc' ? '46 CFR §541.7(b)' : '46 CFR §541.7(a)';
-            lines.push(`   • [LATE ISSUANCE — ${cite}] Invoice issued ${res.issuanceDays} calendar days after ${res.clockAnchorLabel} (exceeds 30-calendar-day statutory deadline). Pursuant to ${cite}, the billed party has no legal obligation to pay late-issued charges.`);
+          if (snap.isOpen && snap.regime !== 'fmc_nvocc') {
+            lines.push(`   • Issuance Timing (${cite}): Container is marked OPEN / ACCRUING. The 30-calendar-day issuance clock begins after the final accrual date.`);
+          } else if (res.isPreAccrual) {
+            lines.push(`   • Issuance Timing (${cite}): Invoice dated ${Math.abs(res.issuanceDays)} calendar day(s) BEFORE ${res.clockAnchorLabel} (pre-accrual / verify invoice and anchor dates).`);
+          } else if (res.isLateIssuance) {
+            lines.push(`   • [LATE ISSUANCE — ${cite}] Invoice issued ${res.issuanceDays} calendar days after ${res.clockAnchorLabel} (exceeds 30-calendar-day statutory deadline). Pursuant to ${cite}, late-issued charges may eliminate payment obligation—verify governing records.`);
           } else if (res.issuanceDays !== null) {
-            const cite = snap.regime === 'fmc_nvocc' ? '46 CFR §541.7(b)' : '46 CFR §541.7(a)';
             lines.push(`   • Issuance Timing (${cite}): ${res.issuanceDays} calendar day(s) after ${res.clockAnchorLabel} (within 30-day window).`);
+          } else {
+            lines.push(`   • Issuance Timing (${cite}): Pending required date(s) to calculate.`);
           }
 
           if (res.defects.length) {
@@ -2627,25 +2754,35 @@
             res.defects.forEach(d => {
               lines.push(`     - ${d.ref} [${d.status}]: ${d.label}`);
             });
-            lines.push('     Pursuant to 46 CFR §541.5, failure to include any required element under §541.6 eliminates the billed party\'s obligation to pay the associated charge.');
+            lines.push('     Pursuant to 46 CFR §541.5, failure to include required elements under §541.6 provides potential statutory grounds to dispute the associated charge.');
+          } else if (res.unreviewedCount > 0) {
+            lines.push(`   • Required §541.6 invoice elements: Review incomplete (${res.unreviewedCount} item(s) still marked Not Reviewed).`);
           } else {
             lines.push('   • Required §541.6 invoice elements: All applicable elements reviewed as PASS.');
           }
         } else {
           lines.push('2. CONTRACTUAL AUDIT FINDINGS (UIIA SECTION E.6 / EP ADDENDUM)');
-          if (res.isLateIssuance) {
-            lines.push(`   • [TIMING] Invoice issued ${res.issuanceDays} calendar days after ${res.clockAnchorLabel} (exceeds configured ${res.clockLimit}-day EP Addendum billing window).`);
+          if (snap.isOpen) {
+            lines.push(`   • Issuance Timing: Container is marked OPEN / ACCRUING. The ${res.clockLimit}-day EP Addendum billing window begins after interchange/return.`);
+          } else if (res.isPreAccrual) {
+            lines.push(`   • Issuance Timing: Invoice dated ${Math.abs(res.issuanceDays)} calendar day(s) BEFORE ${res.clockAnchorLabel} (verify dates).`);
+          } else if (res.isLateIssuance) {
+            lines.push(`   • [TIMING] Invoice issued ${res.issuanceDays} calendar days after ${res.clockAnchorLabel} (exceeds configured ${res.clockLimit}-day EP Addendum billing window; verify against governing addendum).`);
           } else if (res.issuanceDays !== null) {
             lines.push(`   • Issuance Timing: ${res.issuanceDays} calendar day(s) after ${res.clockAnchorLabel} (within ${res.clockLimit}-day window).`);
+          } else {
+            lines.push(`   • Issuance Timing: Pending required date(s) to calculate.`);
           }
           if (res.defects.length) {
             res.defects.forEach(d => {
               lines.push(`   • ${d.ref} [${d.status}]: ${d.label}`);
             });
+          } else if (res.unreviewedCount > 0) {
+            lines.push(`   • Listed UIIA / EP Addendum checks: Review incomplete (${res.unreviewedCount} item(s) Not Reviewed).`);
           } else {
             lines.push('   • Listed UIIA / EP Addendum checks reviewed as PASS.');
           }
-          lines.push('   Note: This is a contractual dispute under UIIA / EP Addendum terms, not an FMC statutory voidance claim.');
+          lines.push('   Note: This is a contractual dispute under UIIA / EP Addendum terms, not an FMC statutory claim.');
         }
 
         if (res.activeTriggers.length) {
@@ -2662,11 +2799,11 @@
         lines.push('');
         lines.push(`${res.activeTriggers.length ? '4' : '3'}. REQUESTED ACTION & RESPONSE DEADLINE`);
         if (!res.isUiia && (res.isLateIssuance || res.defects.length)) {
-          lines.push(`   Please cancel/void Invoice ${snap.invoiceNo || '[Invoice #]'} in full (${fmtMoney(res.disputedAmount)}) and issue written confirmation of a $0.00 balance.`);
-          lines.push(`   Pursuant to 46 CFR §541.8(b), please attempt to resolve this request within 30 calendar days of receipt (target date: ${res.resolutionDue}).`);
+          lines.push(`   Please review and cancel/waive Invoice ${snap.invoiceNo || '[Invoice #]'} (${fmtMoney(res.disputedAmount)} disputed) and issue written confirmation of the adjusted balance.`);
+          lines.push('   Pursuant to 46 CFR §541.8(b), please attempt to resolve this request within 30 calendar days of receiving this request.');
         } else if (res.disputedAmount > 0) {
-          lines.push(`   Please issue a revised invoice or credit memo waiving the disputed amount of ${fmtMoney(res.disputedAmount)}.`);
-          lines.push(`   ${res.isUiia ? 'Please provide a written determination within 30 calendar days' : 'Pursuant to 46 CFR §541.8(b), please respond within 30 calendar days'} (target date: ${res.resolutionDue}).`);
+          lines.push(`   Please issue a revised invoice or credit memo addressing the disputed amount of ${fmtMoney(res.disputedAmount)}.`);
+          lines.push(`   ${res.isUiia ? 'Please provide a written determination within 30 calendar days of receipt (verify applicable EP Addendum).' : 'Pursuant to 46 CFR §541.8(b), please attempt to resolve this request within 30 calendar days of receiving this request.'}`);
         } else {
           lines.push(`   Please confirm receipt of this audit summary and retain our documentation for container ${snap.container || '[Container #]'}.`);
         }
@@ -2685,16 +2822,25 @@
           'Gate-out & gate-in Equipment Interchange Receipts (EIRs)'
         ];
         if (snap.regime === 'fmc_nvocc') {
-          items.push('Timestamped proof of date NVOCC received underlying carrier invoice (§541.7(b))');
+          items.push('Copy of underlying carrier / MTO invoice confirming issue date (§541.7(b))');
         }
         if (snap.regime === 'uiia_motor') {
-          items.push('Active EP Addendum free-time & rate schedule from uiia.org');
+          items.push('Active EP Addendum free-time, billing-window & rate schedule from uiia.org');
         }
         if (res.defects.length) {
           items.push(`Annotated invoice highlighting ${res.defects.length} missing/inaccurate ${res.isUiia ? 'addendum' : '§541.6'} item(s)`);
         }
         res.activeTriggers.forEach(t => items.push(t.evidence));
         return items;
+      }
+
+      function appendListItemsSafe(ulEl, items) {
+        ulEl.textContent = '';
+        items.forEach(text => {
+          const li = document.createElement('li');
+          li.textContent = text;
+          ulEl.appendChild(li);
+        });
       }
 
       let lastSnap = null;
@@ -2708,6 +2854,10 @@
 
         // Show/hide holidays input
         document.getElementById('holidaysWrap').style.display = snap.dayMode === 'working' ? 'flex' : 'none';
+
+        // Sample banners
+        document.getElementById('sampleLetterBanner').classList.toggle('is-visible', Boolean(snap.isSample));
+        document.getElementById('printSampleWatermark').classList.toggle('is-visible', Boolean(snap.isSample));
 
         // Open container guard
         const guard = document.getElementById('openGuardBanner');
@@ -2736,13 +2886,21 @@
         const kpiRec = document.getElementById('kpiRecomputed');
         kpiRec.textContent = fmtMoneyShort(res.recomputed);
         kpiRec.className = 'metric-value ' + (Math.abs(res.variance) > 0.01 ? 'text-amber' : 'text-emerald');
-        document.getElementById('kpiVarianceSub').textContent = `Billed: ${fmtMoneyShort(snap.billedAmount)} · Var: ${res.variance >= 0 ? '+' : ''}${fmtMoney(res.variance)}`;
+        document.getElementById('kpiVarianceSub').textContent = `Billed: ${fmtMoneyShort(snap.billedAmount)} · Var: ${fmtSignedMoney(res.variance)}`;
 
         const kpiClk = document.getElementById('kpiClock');
-        if (res.issuanceDays === null) {
+        if (snap.isOpen && snap.regime !== 'fmc_nvocc') {
+          kpiClk.textContent = 'Open / Accruing';
+          kpiClk.className = 'metric-value text-amber';
+          document.getElementById('kpiClockSub').textContent = `${res.clockLimit}d clock starts after return`;
+        } else if (res.issuanceDays === null) {
           kpiClk.textContent = '—';
           kpiClk.className = 'metric-value';
           document.getElementById('kpiClockSub').textContent = `${res.clockLimit}-calendar-day limit`;
+        } else if (res.isPreAccrual) {
+          kpiClk.textContent = 'Pre-accrual';
+          kpiClk.className = 'metric-value text-amber';
+          document.getElementById('kpiClockSub').textContent = `Dated ${Math.abs(res.issuanceDays)}d before anchor — verify dates`;
         } else {
           kpiClk.textContent = `Day ${res.issuanceDays}`;
           kpiClk.className = 'metric-value ' + (res.isLateIssuance ? 'text-rose' : 'text-emerald');
@@ -2756,26 +2914,50 @@
 
         document.getElementById('triggersCountPill').textContent = `${res.activeTriggers.length} selected`;
 
-        // Dispute Letter & Evidence
+        // Dispute Letter & Evidence (safe textContent rendering)
         const letter = buildDisputeLetter(snap, res);
         document.getElementById('disputeLetterPre').textContent = letter;
 
         const evItems = buildEvidenceChecklist(snap, res);
-        document.getElementById('evidenceList').innerHTML = evItems.map(i => `<li>${i}</li>`).join('');
+        appendListItemsSafe(document.getElementById('evidenceList'), evItems);
 
-        // Sync Print Sheet
+        // Sync Print Sheet (safe DOM construction)
         document.getElementById('printTitle').textContent = res.isUiia
           ? 'Formal UIIA Section E.6 Per-Diem Dispute Notice'
           : 'Formal 46 CFR Part 541 Demurrage & Detention Dispute Notice';
-        document.getElementById('printMeta').innerHTML = `Date: ${formatDateUTC(todayUTC())}<br>Invoice: ${snap.invoiceNo || '—'}<br>Container: ${snap.container || '—'}`;
-        document.getElementById('printSummaryGrid').innerHTML = `
-          <div class="print-kpi"><div class="print-kpi-label">Last Free Day</div><div class="print-kpi-val">${res.lfdIso}</div></div>
-          <div class="print-kpi"><div class="print-kpi-label">Billable Days</div><div class="print-kpi-val">${res.billableDays}</div></div>
-          <div class="print-kpi"><div class="print-kpi-label">Disputed</div><div class="print-kpi-val">${fmtMoney(res.disputedAmount)}</div></div>
-          <div class="print-kpi"><div class="print-kpi-label">Issuance Clock</div><div class="print-kpi-val">${res.issuanceDays === null ? '—' : 'Day ' + res.issuanceDays}</div></div>
-        `;
+        const printMeta = document.getElementById('printMeta');
+        printMeta.textContent = '';
+        [`Date: ${formatDateUTC(todayUTC())}`, `Invoice: ${snap.invoiceNo || '—'}`, `Container: ${snap.container || '—'}`].forEach((line, i) => {
+          if (i > 0) printMeta.appendChild(document.createElement('br'));
+          printMeta.appendChild(document.createTextNode(line));
+        });
+
+        const clockPrintVal = (snap.isOpen && snap.regime !== 'fmc_nvocc')
+          ? 'Open / Accruing'
+          : (res.isPreAccrual ? 'Pre-accrual' : (res.issuanceDays === null ? '—' : 'Day ' + res.issuanceDays));
+        const printGrid = document.getElementById('printSummaryGrid');
+        printGrid.textContent = '';
+        [
+          ['Last Free Day', res.lfdIso],
+          ['Billable Days', String(res.billableDays)],
+          ['Disputed', fmtMoney(res.disputedAmount)],
+          ['Issuance Clock', clockPrintVal]
+        ].forEach(([lbl, val]) => {
+          const box = document.createElement('div');
+          box.className = 'print-kpi';
+          const lEl = document.createElement('div');
+          lEl.className = 'print-kpi-label';
+          lEl.textContent = lbl;
+          const vEl = document.createElement('div');
+          vEl.className = 'print-kpi-val';
+          vEl.textContent = val;
+          box.appendChild(lEl);
+          box.appendChild(vEl);
+          printGrid.appendChild(box);
+        });
+
         document.getElementById('printLetterBody').textContent = letter;
-        document.getElementById('printEvidenceList').innerHTML = evItems.map(i => `<li>${i}</li>`).join('');
+        appendListItemsSafe(document.getElementById('printEvidenceList'), evItems);
       }
 
       /* Bind input events */
@@ -2785,24 +2967,26 @@
         'chkOpenContainer', 'inpNvoccReceivedDate', 'inpUiiaWindow', 'inpInvoiceDate', 'inpBilledAmount'
       ].forEach(id => {
         const el = document.getElementById(id);
-        el.addEventListener('input', () => {
+        const onEdit = () => {
+          if (['inpContainer', 'inpInvoiceNo', 'inpBillingParty', 'inpBilledParty'].includes(id)) {
+            state.isSample = false;
+          }
           if (id === 'selChargeType') renderChecklist();
           recomputeAll();
-        });
-        el.addEventListener('change', () => {
-          if (id === 'selChargeType') renderChecklist();
-          recomputeAll();
-        });
+        };
+        el.addEventListener('input', onEdit);
+        el.addEventListener('change', onEdit);
       });
 
       /* ================= SAMPLE LOADERS ================= */
       function loadSampleVoid() {
+        state.isSample = true;
         document.getElementById('inpContainer').value = 'MSKU4829104';
-        document.getElementById('inpMbl').value = 'MAEU948271604';
-        document.getElementById('inpPort').value = 'Port Newark / APM Terminal';
+        document.getElementById('inpMbl').value = 'NCLU948271604';
+        document.getElementById('inpPort').value = 'Port Newark / Sample Terminal';
         document.getElementById('inpInvoiceNo').value = 'INV-2026-88412';
-        document.getElementById('inpBillingParty').value = 'Maersk Line A/S (Sample)';
-        document.getElementById('inpBilledParty').value = 'Acme Imports LLC';
+        document.getElementById('inpBillingParty').value = 'Northstar Container Line (Sample)';
+        document.getElementById('inpBilledParty').value = 'Acme Imports LLC (Sample)';
         document.getElementById('selChargeType').value = 'Import Demurrage';
         document.getElementById('inpFreeDays').value = '4';
         document.getElementById('selDayMode').value = 'working';
@@ -2815,88 +2999,92 @@
           { from: 1, to: 4, rate: 175 },
           { from: 5, to: '', rate: 275 }
         ];
-        initDefaultChecks();
+        initDefaultChecks('pass');
         state.checks['541_6_d_2'] = 'missing';
         state.checks['541_6_e_2'] = 'missing';
         state.triggers = { no_appts: true };
         renderTiers();
         renderTriggers();
         setRegime('fmc_bco');
-        showToast('Loaded sample void invoice (Day 37 late + 2 §541.6 defects).');
+        showToast('Loaded SAMPLE invoice (Day 37 late + 2 §541.6 defects).');
       }
 
       function loadSampleNvocc() {
+        state.isSample = true;
         document.getElementById('inpContainer').value = 'TCLU7194028';
-        document.getElementById('inpMbl').value = 'COSU639104218';
-        document.getElementById('inpPort').value = 'Port of Long Beach / LBCT';
+        document.getElementById('inpMbl').value = 'NCLU639104218';
+        document.getElementById('inpPort').value = 'Port of Long Beach / Sample Terminal';
         document.getElementById('inpInvoiceNo').value = 'NVO-2026-11904';
         document.getElementById('inpBillingParty').value = 'Pacific Link NVOCC (Sample)';
-        document.getElementById('inpBilledParty').value = 'Apex Home Goods LLC';
+        document.getElementById('inpBilledParty').value = 'Apex Home Goods LLC (Sample)';
         document.getElementById('selChargeType').value = 'Detention / Per Diem';
         document.getElementById('inpFreeDays').value = '4';
         document.getElementById('selDayMode').value = 'working';
         document.getElementById('inpStartDate').value = '2026-10-01';
         document.getElementById('inpReturnDate').value = '2026-10-14';
         document.getElementById('chkOpenContainer').checked = false;
-        document.getElementById('inpNvoccReceivedDate').value = '2026-10-20';
-        document.getElementById('inpInvoiceDate').value = '2026-11-25'; // Day 36 after NVOCC received!
+        document.getElementById('inpNvoccReceivedDate').value = '2026-10-20'; // Underlying invoice issue date
+        document.getElementById('inpInvoiceDate').value = '2026-11-25'; // Day 36 after underlying invoice issue date
         document.getElementById('inpBilledAmount').value = '1675';
         state.tiers = [
           { from: 1, to: 4, rate: 175 },
           { from: 5, to: '', rate: 275 }
         ];
-        initDefaultChecks();
+        initDefaultChecks('pass');
         state.triggers = {};
         renderTiers();
         renderTriggers();
         setRegime('fmc_nvocc');
-        showToast('Loaded NVOCC Pass-Through sample (§541.7(b) anchor active).');
+        showToast('Loaded SAMPLE NVOCC invoice (§541.7(b) underlying issue date anchor).');
       }
 
       function loadSampleUiia() {
+        state.isSample = true;
         document.getElementById('inpContainer').value = 'HLXU5029183';
-        document.getElementById('inpMbl').value = 'HLCU491820341';
-        document.getElementById('inpPort').value = 'Savannah / Garden City Terminal';
+        document.getElementById('inpMbl').value = 'NCLU491820341';
+        document.getElementById('inpPort').value = 'Savannah / Sample Terminal';
         document.getElementById('inpInvoiceNo').value = 'EP-PD-2026-5501';
         document.getElementById('inpBillingParty').value = 'Atlantic Equipment Pool (Sample)';
-        document.getElementById('inpBilledParty').value = 'Coastal Drayage LLC';
+        document.getElementById('inpBilledParty').value = 'Coastal Drayage LLC (Sample)';
         document.getElementById('selChargeType').value = 'Detention / Per Diem';
         document.getElementById('inpFreeDays').value = '2';
         document.getElementById('selDayMode').value = 'working';
         document.getElementById('inpStartDate').value = '2026-10-06';
         document.getElementById('inpReturnDate').value = '2026-10-13';
         document.getElementById('chkOpenContainer').checked = false;
-        document.getElementById('inpUiiaWindow').value = '45';
-        document.getElementById('inpInvoiceDate').value = '2026-12-03'; // Day 51 (>45d window)
+        document.getElementById('inpUiiaWindow').value = '60';
+        document.getElementById('inpInvoiceDate').value = '2026-12-18'; // Day 66 (>60d IANA standard)
         document.getElementById('inpBilledAmount').value = '925';
         state.tiers = [
           { from: 1, to: 3, rate: 150 },
           { from: 4, to: '', rate: 225 }
         ];
-        initDefaultChecks();
+        initDefaultChecks('pass');
         state.checks['uiia_rate'] = 'inaccurate';
         state.triggers = { dual_lockout: true };
         renderTiers();
         renderTriggers();
         setRegime('uiia_motor');
-        showToast('Loaded UIIA Section E.6 contractual dispute sample.');
+        showToast('Loaded SAMPLE UIIA Section E.6 dispute (Day 66 > 60d standard).');
       }
 
       function resetForm() {
+        state.isSample = false;
         ['inpContainer', 'inpMbl', 'inpPort', 'inpInvoiceNo', 'inpBillingParty', 'inpBilledParty', 'inpStartDate', 'inpReturnDate', 'inpNvoccReceivedDate', 'inpInvoiceDate', 'inpBilledAmount'].forEach(id => {
           document.getElementById(id).value = '';
         });
         document.getElementById('selChargeType').value = 'Import Demurrage';
         document.getElementById('inpFreeDays').value = '4';
         document.getElementById('selDayMode').value = 'working';
+        document.getElementById('inpUiiaWindow').value = '60';
         document.getElementById('chkOpenContainer').checked = false;
         state.tiers = [{ from: 1, to: 4, rate: 175 }, { from: 5, to: '', rate: 275 }];
-        initDefaultChecks();
+        initDefaultChecks('unreviewed');
         state.triggers = {};
         renderTiers();
         renderTriggers();
         setRegime('fmc_bco');
-        showToast('Form cleared.');
+        showToast('Form cleared. Checklist reset to Not Reviewed.');
       }
 
       document.getElementById('btnLoadSampleVoid').addEventListener('click', loadSampleVoid);
@@ -2968,18 +3156,20 @@
         const r = lastRes;
         if (!s || !r) return;
         const row = [
+          s.isSample ? 'SAMPLE — NOT FOR SUBMISSION' : 'USER RECORD',
           s.container, s.mbl, s.invoiceNo, s.regime, s.chargeType,
           s.startDate, r.lfdIso, s.isOpen ? 'OPEN' : s.returnDate, r.billableDays,
-          r.recomputed.toFixed(2), s.billedAmount.toFixed(2), r.variance.toFixed(2),
-          r.issuanceDays === null ? '' : r.issuanceDays, r.defects.length, r.disputedAmount.toFixed(2), r.verdictHeadline
+          Number(r.recomputed.toFixed(2)), Number(s.billedAmount.toFixed(2)), Number(r.variance.toFixed(2)),
+          r.issuanceDays === null ? '' : r.issuanceDays, r.defects.length, Number(r.disputedAmount.toFixed(2)), r.verdictHeadline
         ];
-        const header = ['Container', 'MBL', 'Invoice #', 'Regime', 'Charge Type', 'Start Date', 'LFD', 'Return Date', 'Billable Days', 'Recomputed USD', 'Billed USD', 'Variance USD', 'Issuance Delay Days', 'Defect Count', 'Disputed USD', 'Verdict'];
-        const csv = [header, row].map(arr => arr.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
-        downloadFile(`dd-summary-${s.container || 'case'}.csv`, csv, 'text/csv');
-        showToast('Summary CSV exported.');
+        const header = ['Record Type', 'Container', 'MBL', 'Invoice #', 'Regime', 'Charge Type', 'Start Date', 'LFD', 'Return Date', 'Billable Days', 'Recomputed USD', 'Billed USD', 'Variance USD', 'Issuance Delay Days', 'Defect Count', 'Disputed USD', 'Verdict'];
+        const csv = [header, row].map(arr => arr.map(csvSafeCell).join(',')).join('\n');
+        downloadFile(`dd-summary-${s.isSample ? 'SAMPLE-' : ''}${(s.container || 'case').replace(/[^a-zA-Z0-9_-]/g, '')}.csv`, csv, 'text/csv');
+        showToast('Summary CSV exported (formula-safe).');
       });
 
       function applySnapshot(s) {
+        state.isSample = Boolean(s.isSample);
         document.getElementById('inpContainer').value = s.container || '';
         document.getElementById('inpMbl').value = s.mbl || '';
         document.getElementById('inpPort').value = s.port || '';
@@ -2994,10 +3184,11 @@
         document.getElementById('inpReturnDate').value = s.returnDate || '';
         document.getElementById('chkOpenContainer').checked = Boolean(s.isOpen);
         document.getElementById('inpNvoccReceivedDate').value = s.nvoccReceivedDate || '';
-        document.getElementById('inpUiiaWindow').value = s.uiiaWindow || 45;
+        document.getElementById('inpUiiaWindow').value = s.uiiaWindow || 60;
         document.getElementById('inpInvoiceDate').value = s.invoiceDate || '';
         document.getElementById('inpBilledAmount').value = s.billedAmount ?? '';
         if (Array.isArray(s.tiers) && s.tiers.length) state.tiers = s.tiers;
+        initDefaultChecks('unreviewed');
         if (s.checks) state.checks = { ...state.checks, ...s.checks };
         if (s.triggers) state.triggers = { ...s.triggers };
         renderTiers();
@@ -3017,51 +3208,71 @@
         const list = getSavedCases();
         document.getElementById('caseLogCount').textContent = String(list.length);
         const wrap = document.getElementById('caseLogList');
+        wrap.textContent = '';
         if (!list.length) {
-          wrap.innerHTML = '<div style="font-size:12px; color:var(--text-dim);">No saved cases yet.</div>';
+          const empty = document.createElement('div');
+          empty.style.cssText = 'font-size:12px; color:var(--text-dim);';
+          empty.textContent = 'No saved cases yet.';
+          wrap.appendChild(empty);
           return;
         }
-        wrap.innerHTML = list.map((c, idx) => `
-          <div class="case-row">
-            <div>
-              <strong class="mono">${c.container || 'Unnamed'}</strong>
-              <span style="color:var(--text-muted); margin-left:6px;">${fmtMoneyShort(c.billedAmount)} · ${c.verdictShort}</span>
-            </div>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="btn btn-sm" data-load-case="${idx}">Load</button>
-              <button type="button" class="btn btn-sm btn-danger" data-del-case="${idx}">×</button>
-            </div>
-          </div>
-        `).join('');
+        list.forEach((c, idx) => {
+          const row = document.createElement('div');
+          row.className = 'case-row';
 
-        wrap.querySelectorAll('[data-load-case]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const c = getSavedCases()[Number(btn.dataset.loadCase)];
-            if (c && c.snap) {
-              applySnapshot(c.snap);
-              showToast(`Loaded case ${c.container || ''}.`);
+          const info = document.createElement('div');
+          const strong = document.createElement('strong');
+          strong.className = 'mono';
+          strong.textContent = c.container || 'Unnamed';
+          const meta = document.createElement('span');
+          meta.style.cssText = 'color:var(--text-muted); margin-left:6px;';
+          meta.textContent = `${fmtMoneyShort(c.billedAmount)} · ${c.verdictShort}`;
+          info.appendChild(strong);
+          info.appendChild(meta);
+
+          const actions = document.createElement('div');
+          actions.style.cssText = 'display:flex; gap:6px;';
+          const loadBtn = document.createElement('button');
+          loadBtn.type = 'button';
+          loadBtn.className = 'btn btn-sm';
+          loadBtn.textContent = 'Load';
+          loadBtn.addEventListener('click', () => {
+            const item = getSavedCases()[idx];
+            if (item && item.snap) {
+              applySnapshot(item.snap);
+              showToast(`Loaded case ${item.container || ''}.`);
             }
           });
-        });
-
-        wrap.querySelectorAll('[data-del-case]').forEach(btn => {
-          btn.addEventListener('click', () => {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-sm btn-danger';
+          delBtn.textContent = '×';
+          delBtn.addEventListener('click', () => {
             const arr = getSavedCases();
-            arr.splice(Number(btn.dataset.delCase), 1);
+            arr.splice(idx, 1);
             saveCases(arr);
             renderCaseLog();
           });
+          actions.appendChild(loadBtn);
+          actions.appendChild(delBtn);
+
+          row.appendChild(info);
+          row.appendChild(actions);
+          wrap.appendChild(row);
         });
       }
 
       document.getElementById('btnSaveCase').addEventListener('click', () => {
         if (!lastSnap || !lastRes) return;
         const arr = getSavedCases();
+        const verdictShort = lastRes.verdictType === 'void'
+          ? 'DISPUTE'
+          : (lastRes.verdictHeadline.startsWith('Insufficient') ? 'INCOMPLETE' : (lastRes.verdictType === 'caution' ? 'REVIEW' : 'PASS'));
         arr.unshift({
           savedAt: new Date().toISOString(),
           container: lastSnap.container || 'CONTAINER',
           billedAmount: lastSnap.billedAmount,
-          verdictShort: lastRes.verdictType === 'void' ? 'VOID' : (lastRes.verdictType === 'caution' ? 'DISPUTE' : 'PASS'),
+          verdictShort,
           snap: lastSnap
         });
         saveCases(arr);
@@ -3077,6 +3288,7 @@
         { key: 'chargeType', label: 'Charge Type', match: ['charge', 'type'] },
         { key: 'startDate', label: 'Start Date', match: ['avail', 'start', 'gate out', 'gate-out'] },
         { key: 'returnDate', label: 'Return Date', match: ['return', 'last accrual', 'gate in', 'gate-in', 'end'] },
+        { key: 'underlyingIssueDate', label: 'Underlying Inv. Issue (NVOCC)', match: ['underlying', 'carrier inv', 'nvocc anchor'] },
         { key: 'invoiceDate', label: 'Invoice Date', match: ['invoice date', 'inv date', 'issue'] },
         { key: 'billedAmount', label: 'Billed Amount', match: ['billed', 'amount', 'total', 'invoice amt'] },
         { key: 'dailyRate', label: 'Daily Rate (opt)', match: ['rate', 'daily'] }
@@ -3084,10 +3296,10 @@
 
       document.getElementById('btnDownloadSampleCsv').addEventListener('click', () => {
         const sample = [
-          'Container #,MBL,Regime,Charge Type,Availability / Gate-Out Date,Last Accrual / Return Date,Invoice Date,Billed Amount,Daily Rate',
-          'MSKU4829104,MAEU948271604,fmc_bco,Import Demurrage,2026-10-05,2026-10-18,2026-11-24,2450,225',
-          'TCLU7194028,COSU639104218,fmc_bco,Detention / Per Diem,2026-10-01,2026-10-10,2026-10-22,875,175',
-          'HLXU5029183,HLCU491820341,uiia_motor,Detention / Per Diem,2026-10-06,2026-10-13,2026-12-03,925,175'
+          'Container #,MBL,Regime,Charge Type,Availability / Gate-Out Date,Last Accrual / Return Date,Underlying Inv. Issue (NVOCC),Invoice Date,Billed Amount,Daily Rate',
+          'MSKU4829104,NCLU948271604,fmc_bco,Import Demurrage,2026-10-05,2026-10-18,,2026-11-24,2450,225',
+          'TCLU7194028,NCLU639104218,fmc_nvocc,Detention / Per Diem,2026-10-01,2026-10-14,2026-10-20,2026-11-25,1675,225',
+          'HLXU5029183,NCLU491820341,uiia_motor,Detention / Per Diem,2026-10-06,2026-10-13,,2026-12-18,925,175'
         ].join('\n');
         downloadFile('sample-dd-batch.csv', sample, 'text/csv');
         showToast('Sample batch CSV downloaded.');
@@ -3115,19 +3327,29 @@
 
       function renderCsvMapper() {
         const grid = document.getElementById('csvMapperGrid');
-        grid.innerHTML = '';
+        grid.textContent = '';
         MAP_FIELDS.forEach(f => {
           const auto = state.csvHeaders.find(h => f.match.some(m => h.toLowerCase().includes(m))) || '';
           const div = document.createElement('div');
           div.className = 'field';
           div.style.marginBottom = '0';
-          div.innerHTML = `
-            <label>${f.label}</label>
-            <select data-map-key="${f.key}">
-              <option value="">— None —</option>
-              ${state.csvHeaders.map(h => `<option value="${h.replace(/"/g, '&quot;')}" ${h === auto ? 'selected' : ''}>${h}</option>`).join('')}
-            </select>
-          `;
+          const lbl = document.createElement('label');
+          lbl.textContent = f.label;
+          const sel = document.createElement('select');
+          sel.dataset.mapKey = f.key;
+          const noneOpt = document.createElement('option');
+          noneOpt.value = '';
+          noneOpt.textContent = '— None —';
+          sel.appendChild(noneOpt);
+          state.csvHeaders.forEach(h => {
+            const opt = document.createElement('option');
+            opt.value = h;
+            opt.textContent = h;
+            if (h === auto) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          div.appendChild(lbl);
+          div.appendChild(sel);
           grid.appendChild(div);
         });
         document.getElementById('csvMapperWrap').style.display = 'block';
@@ -3148,67 +3370,93 @@
           const chargeType = map.chargeType ? String(r[map.chargeType] || 'Import Demurrage').trim() : 'Import Demurrage';
           const startDate = map.startDate ? String(r[map.startDate] || '').trim() : '';
           const returnDate = map.returnDate ? String(r[map.returnDate] || '').trim() : '';
+          const underlyingIssueDate = map.underlyingIssueDate ? String(r[map.underlyingIssueDate] || '').trim() : '';
           const invoiceDate = map.invoiceDate ? String(r[map.invoiceDate] || '').trim() : '';
           const billed = map.billedAmount ? (parseFloat(String(r[map.billedAmount] || '0').replace(/[^0-9.-]/g, '')) || 0) : 0;
           const flatRate = map.dailyRate ? parseFloat(String(r[map.dailyRate] || '').replace(/[^0-9.-]/g, '')) : NaN;
 
           const lfd = computeLFD(startDate, freeDays, dayMode, holidaySet);
           const retD = parseDateUTC(returnDate);
+          const undD = parseDateUTC(underlyingIssueDate);
           const invD = parseDateUTC(invoiceDate);
           const billDays = lfd && retD ? Math.max(0, diffDaysUTC(retD, lfd)) : 0;
           const tiers = !isNaN(flatRate) && flatRate > 0 ? [{ from: 1, to: '', rate: flatRate }] : state.tiers;
           const calc = computeTieredCharge(billDays, tiers);
           const variance = billed - calc.total;
-          const issueDays = invD && retD ? diffDaysUTC(invD, retD) : null;
-          const limit = regime === 'uiia_motor' ? (parseInt(document.getElementById('inpUiiaWindow').value, 10) || 45) : 30;
+
+          const anchorD = regime === 'fmc_nvocc' ? undD : retD;
+          const issueDays = invD && anchorD ? diffDaysUTC(invD, anchorD) : null;
+          const limit = regime === 'uiia_motor' ? (parseInt(document.getElementById('inpUiiaWindow').value, 10) || 60) : 30;
           const late = issueDays !== null && issueDays > limit;
 
-          let status = 'PASS';
-          if (late && regime !== 'uiia_motor') status = 'VOID (LATE)';
+          let status = 'NOT REVIEWED';
+          if (regime === 'fmc_nvocc' && !undD) status = 'NEEDS NVOCC ANCHOR';
+          else if (issueDays !== null && issueDays < 0) status = 'PRE-ACCRUAL';
+          else if (late && regime !== 'uiia_motor') status = 'DISPUTE (LATE)';
           else if (late && regime === 'uiia_motor') status = 'UIIA LATE';
           else if (Math.abs(variance) > 0.01) status = 'VARIANCE';
 
-          return { container, mbl, regime, chargeType, startDate, returnDate, invoiceDate, lfd: lfd ? formatDateUTC(lfd) : '—', billDays, recomputed: calc.total, billed, variance, issueDays, status, tiers };
+          return { container, mbl, regime, chargeType, startDate, returnDate, underlyingIssueDate, invoiceDate, lfd: lfd ? formatDateUTC(lfd) : '—', billDays, recomputed: calc.total, billed, variance, issueDays, status, tiers };
         });
 
         const tbody = document.getElementById('batchTableBody');
-        tbody.innerHTML = state.batchResults.map((row, idx) => {
-          const bClass = row.status.includes('VOID') ? 'badge-void' : (row.status === 'PASS' ? 'badge-pass' : 'badge-warn');
-          return `
-            <tr>
-              <td class="mono">${row.container || '—'}</td>
-              <td class="mono">${row.mbl || '—'}</td>
-              <td>${row.regime === 'uiia_motor' ? 'UIIA' : (row.regime === 'fmc_nvocc' ? 'NVOCC' : 'FMC BCO')}</td>
-              <td class="mono">${row.lfd}</td>
-              <td class="mono">${row.billDays}</td>
-              <td class="mono">${fmtMoney(row.recomputed)}</td>
-              <td class="mono">${fmtMoney(row.billed)}</td>
-              <td class="mono">${row.variance >= 0 ? '+' : ''}${fmtMoney(row.variance)}</td>
-              <td class="mono">${row.issueDays === null ? '—' : 'Day ' + row.issueDays}</td>
-              <td><span class="badge ${bClass}">${row.status}</span></td>
-              <td><button type="button" class="btn btn-sm" data-load-batch="${idx}">Load</button></td>
-            </tr>
-          `;
-        }).join('');
+        tbody.textContent = '';
+        state.batchResults.forEach(row => {
+          const tr = document.createElement('tr');
+          const bClass = row.status.includes('DISPUTE') ? 'badge-void' : (row.status === 'PASS' ? 'badge-pass' : 'badge-warn');
+          const issueText = row.issueDays === null ? '—' : (row.issueDays < 0 ? 'Pre-accrual' : 'Day ' + row.issueDays);
+          const cells = [
+            { text: row.container || '—', mono: true },
+            { text: row.mbl || '—', mono: true },
+            { text: row.regime === 'uiia_motor' ? 'UIIA' : (row.regime === 'fmc_nvocc' ? 'NVOCC' : 'FMC BCO'), mono: false },
+            { text: row.lfd, mono: true },
+            { text: String(row.billDays), mono: true },
+            { text: fmtMoney(row.recomputed), mono: true },
+            { text: fmtMoney(row.billed), mono: true },
+            { text: fmtSignedMoney(row.variance), mono: true },
+            { text: issueText, mono: true }
+          ];
+          cells.forEach(c => {
+            const td = document.createElement('td');
+            if (c.mono) td.className = 'mono';
+            td.textContent = c.text;
+            tr.appendChild(td);
+          });
 
-        tbody.querySelectorAll('[data-load-batch]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const row = state.batchResults[Number(btn.dataset.loadBatch)];
-            if (!row) return;
+          const statusTd = document.createElement('td');
+          const badge = document.createElement('span');
+          badge.className = 'badge ' + bClass;
+          badge.textContent = row.status;
+          statusTd.appendChild(badge);
+          tr.appendChild(statusTd);
+
+          const actTd = document.createElement('td');
+          const loadBtn = document.createElement('button');
+          loadBtn.type = 'button';
+          loadBtn.className = 'btn btn-sm';
+          loadBtn.textContent = 'Load';
+          loadBtn.addEventListener('click', () => {
+            state.isSample = false;
             document.getElementById('inpContainer').value = row.container;
             document.getElementById('inpMbl').value = row.mbl;
             document.getElementById('selChargeType').value = row.chargeType;
             document.getElementById('inpStartDate').value = row.startDate;
             document.getElementById('inpReturnDate').value = row.returnDate;
+            document.getElementById('inpNvoccReceivedDate').value = row.underlyingIssueDate || '';
             document.getElementById('inpInvoiceDate').value = row.invoiceDate;
             document.getElementById('inpBilledAmount').value = row.billed;
             document.getElementById('chkOpenContainer').checked = false;
             state.tiers = JSON.parse(JSON.stringify(row.tiers));
+            initDefaultChecks('unreviewed');
             renderTiers();
             setRegime(row.regime);
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            showToast(`Loaded ${row.container} into main auditor.`);
+            showToast(`Loaded ${row.container || 'row'} (checklist set to Not Reviewed).`);
           });
+          actTd.appendChild(loadBtn);
+          tr.appendChild(actTd);
+
+          tbody.appendChild(tr);
         });
 
         const lateCount = state.batchResults.filter(r => r.status.includes('LATE')).length;
@@ -3221,10 +3469,10 @@
       document.getElementById('btnExportBatchCsv').addEventListener('click', () => {
         if (!state.batchResults.length) return;
         const header = ['Container', 'MBL', 'Regime', 'LFD', 'Billable Days', 'Recomputed USD', 'Billed USD', 'Variance USD', 'Issue Delay Days', 'Status'];
-        const rows = state.batchResults.map(r => [r.container, r.mbl, r.regime, r.lfd, r.billDays, r.recomputed.toFixed(2), r.billed.toFixed(2), r.variance.toFixed(2), r.issueDays ?? '', r.status]);
-        const csv = [header, ...rows].map(arr => arr.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const rows = state.batchResults.map(r => [r.container, r.mbl, r.regime, r.lfd, r.billDays, Number(r.recomputed.toFixed(2)), Number(r.billed.toFixed(2)), Number(r.variance.toFixed(2)), r.issueDays ?? '', r.status]);
+        const csv = [header, ...rows].map(arr => arr.map(csvSafeCell).join(',')).join('\n');
         downloadFile('dd-batch-audit-results.csv', csv, 'text/csv');
-        showToast('Batch audit results CSV exported.');
+        showToast('Batch audit results CSV exported (formula-safe).');
       });
 
       /* ================= BOOT ================= */
