@@ -1,0 +1,3204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#060A08" id="metaThemeColor">
+  <script>
+    (function () {
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('app_theme');
+        if (saved === 'system' || saved === 'dark' || saved === 'light') mode = saved;
+      } catch (_) {}
+      var isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      var resolved = mode === 'system' ? (isLight ? 'light' : 'dark') : mode;
+      var bgHex = resolved === 'light' ? '#F3F7F5' : '#060A08';
+      var html = document.documentElement;
+      html.setAttribute('data-theme', resolved);
+      html.style.backgroundColor = bgHex;
+      var meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', bgHex);
+    })();
+  </script>
+
+  <title>D&amp;D Free-Time Clock &amp; 46 CFR Part 541 / UIIA Dispute Builder</title>
+  <meta name="description" content="Zero-login browser-local ocean container demurrage and detention invoice auditor. Check Last Free Day, tiered daily rates, 46 CFR Part 541 (§541.5–§541.8) statutory defects, UIIA Section E.6 rules, and export formal dispute letters.">
+  <meta name="author" content="Harold Castro">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://haroldjpcastro.github.io/dd-dispute-auditor/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://haroldjpcastro.github.io/dd-dispute-auditor/">
+  <meta property="og:title" content="D&amp;D Free-Time Clock &amp; 46 CFR Part 541 / UIIA Dispute Builder">
+  <meta property="og:description" content="Audit every ocean container demurrage &amp; detention invoice against federal law (46 CFR Part 541) and UIIA Section E.6 before you pay. 100% browser-local, zero upload.">
+  <meta property="og:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="D&amp;D Free-Time Clock &amp; 46 CFR Part 541 / UIIA Dispute Builder">
+  <meta name="twitter:description" content="Deterministic free-time clock, 17-point FMC 46 CFR §541.6 audit, NVOCC/UIIA branching, and formal PDF dispute builder.">
+  <meta name="twitter:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://haroldjpcastro.github.io/dd-dispute-auditor/#app",
+    "name": "D&D Free-Time Clock & 46 CFR Part 541 Dispute Builder",
+    "description": "Zero-login browser-local ocean container demurrage and detention invoice auditor enforcing 46 CFR Part 541 (§541.5–§541.8) and UIIA Section E.6 checks.",
+    "url": "https://haroldjpcastro.github.io/dd-dispute-auditor/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "mainEntityOfPage": "https://haroldjpcastro.github.io/tools/dd-dispute-auditor/",
+    "author": {
+      "@type": "Person",
+      "@id": "https://haroldjpcastro.github.io/#harold-castro",
+      "name": "Harold Castro",
+      "url": "https://haroldjpcastro.github.io/"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --bg-base: #060A08;
+      --bg-elevated: #0B120F;
+      --bg-surface: rgba(13, 22, 18, 0.78);
+      --bg-surface-hover: rgba(19, 33, 27, 0.90);
+      --bg-subcard: rgba(16, 28, 23, 0.72);
+      --bg-input: rgba(8, 14, 11, 0.88);
+      --bg-topbar: rgba(6, 10, 8, 0.72);
+
+      --glass-border: rgba(167, 243, 208, 0.10);
+      --glass-border-light: rgba(110, 231, 183, 0.24);
+      --specular-edge: inset 0 1px 0 0 rgba(209, 250, 229, 0.14);
+
+      --emerald-deep: #064E3B;
+      --emerald-primary: #059669;
+      --emerald-bright: #10B981;
+      --emerald-glow: #34D399;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+
+      --accent-teal: #2DD4BF;
+      --accent-amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --accent-rose: #F43F5E;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(244, 63, 94, 0.34);
+
+      --text-main: #F4FBF7;
+      --text-secondary: #D1FAE5;
+      --text-muted: #94A89E;
+      --text-dim: #647A6F;
+
+      --title-gradient: linear-gradient(135deg, #FFFFFF 0%, #D1FAE5 55%, #6EE7B7 100%);
+      --title-muted-ink: #86A396;
+      --btn-primary-bg: linear-gradient(135deg, #10B981 0%, #059669 50%, #047857 100%);
+      --btn-primary-hover: linear-gradient(135deg, #34D399 0%, #10B981 50%, #059669 100%);
+      --card-wash: radial-gradient(120% 80% at 10% 0%, rgba(16, 185, 129, 0.07) 0%, transparent 55%);
+      --ambient-glow-1: rgba(5, 150, 105, 0.18);
+      --ambient-glow-2: rgba(13, 148, 136, 0.12);
+
+      --card-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.72), 0 2px 8px -2px rgba(0, 0, 0, 0.45);
+      --card-shadow-hover: 0 24px 52px -14px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(52, 211, 153, 0.18);
+      --btn-shadow: 0 4px 16px -2px rgba(5, 150, 105, 0.42), inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg-base: #F3F7F5;
+      --bg-elevated: #FFFFFF;
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-surface-hover: rgba(236, 253, 245, 0.78);
+      --bg-subcard: #EDF3F0;
+      --bg-input: #FFFFFF;
+      --bg-topbar: rgba(243, 247, 245, 0.74);
+
+      --glass-border: rgba(6, 78, 59, 0.11);
+      --glass-border-light: rgba(5, 150, 105, 0.30);
+      --specular-edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+
+      --emerald-primary: #047857;
+      --emerald-bright: #059669;
+      --emerald-glow: #10B981;
+      --emerald-soft: rgba(5, 150, 105, 0.10);
+
+      --accent-amber: #B45309;
+      --amber-soft: rgba(217, 119, 6, 0.11);
+      --accent-rose: #BE123C;
+      --rose-soft: rgba(225, 29, 72, 0.09);
+      --rose-border: rgba(190, 18, 60, 0.28);
+
+      --text-main: #0B1913;
+      --text-secondary: #065F46;
+      --text-muted: #465B51;
+      --text-dim: #6B7F75;
+
+      --title-gradient: linear-gradient(135deg, #06281E 0%, #065F46 60%, #059669 100%);
+      --title-muted-ink: #5A7166;
+      --btn-primary-bg: linear-gradient(135deg, #059669 0%, #047857 55%, #064E3B 100%);
+      --btn-primary-hover: linear-gradient(135deg, #10B981 0%, #059669 55%, #047857 100%);
+      --card-wash: radial-gradient(120% 80% at 10% 0%, rgba(5, 150, 105, 0.05) 0%, transparent 58%);
+      --ambient-glow-1: rgba(16, 185, 129, 0.10);
+      --ambient-glow-2: rgba(13, 148, 136, 0.07);
+
+      --card-shadow: 0 14px 34px -14px rgba(6, 40, 30, 0.10), 0 2px 6px -1px rgba(6, 40, 30, 0.05);
+      --card-shadow-hover: 0 20px 42px -12px rgba(6, 78, 59, 0.15), 0 0 0 1px rgba(5, 150, 105, 0.22);
+      --btn-shadow: 0 4px 14px -2px rgba(4, 120, 87, 0.30), inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background-color: #060A08;
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(to bottom, var(--bg-base) 0%, transparent 96px),
+        linear-gradient(to top, var(--bg-base) 0%, transparent 140px),
+        radial-gradient(circle at 14% 12%, var(--ambient-glow-1) 0%, transparent 46%),
+        radial-gradient(circle at 86% 68%, var(--ambient-glow-2) 0%, transparent 44%);
+      background-repeat: no-repeat;
+      scroll-behavior: smooth;
+    }
+
+    html[data-theme="light"] {
+      background-color: #F3F7F5;
+      background-color: var(--bg-base);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      min-height: 100svh;
+      min-height: 100dvh;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    body {
+      background: transparent;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.5;
+      letter-spacing: -0.011em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Safari 26+ Liquid Glass top edge tint shim */
+    .safari-top-tint {
+      position: fixed;
+      top: 0;
+      inset-inline: 0;
+      height: 3px;
+      z-index: 51;
+      pointer-events: none;
+      background-color: var(--bg-base);
+    }
+
+    /* Sticky frosted topbar (blur isolated on .topbar-glass child) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: transparent;
+      padding-top: env(safe-area-inset-top, 0px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .topbar-glass {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--bg-topbar);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: var(--btn-primary-bg);
+      box-shadow: var(--btn-shadow);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(13.5px, 2.2vw, 15.5px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .brand-role {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+
+    @media (max-width: 560px) {
+      .brand-role { display: block; font-size: 10px; }
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      max-width: 100%;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border-light);
+      background: var(--bg-subcard);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: var(--specular-edge);
+      transition: transform 0.25s var(--ease-spring), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--emerald-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      border-color: rgba(110, 231, 183, 0.35);
+      color: #FFFFFF;
+      box-shadow: var(--btn-shadow);
+    }
+
+    .btn-primary:hover {
+      background: var(--btn-primary-hover);
+      border-color: rgba(167, 243, 208, 0.55);
+      color: #FFFFFF;
+    }
+
+    .btn-wrap {
+      white-space: normal;
+      text-align: center;
+      line-height: 1.3;
+      padding: 8px 14px;
+    }
+
+    .btn-sm {
+      min-height: 32px;
+      padding: 0 10px;
+      font-size: 11.5px;
+      border-radius: 8px;
+    }
+
+    .btn-danger {
+      border-color: var(--rose-border);
+      background: var(--rose-soft);
+      color: var(--accent-rose);
+    }
+
+    .btn:hover .btn-icon-nudge { transform: translateX(2px); }
+    .btn-icon-nudge { transition: transform 0.25s var(--ease-spring); }
+
+    .btn-icon-only {
+      width: 38px;
+      padding: 0;
+    }
+
+    @media (max-width: 480px) {
+      .btn-label-desktop { display: none; }
+      .topbar-actions .btn:not(.btn-primary):not(.btn-icon-only) {
+        padding: 0 10px;
+      }
+    }
+
+    /* Container & layout */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px max(16px, env(safe-area-inset-right, 0px)) max(48px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    }
+
+    @media (max-width: 767px) {
+      .container {
+        padding-bottom: max(96px, calc(72px + env(safe-area-inset-bottom, 0px)));
+      }
+    }
+
+    section[id] {
+      scroll-margin-top: calc(76px + env(safe-area-inset-top, 0px));
+    }
+
+    /* Specular glass cards */
+    .glass-card {
+      position: relative;
+      background-color: var(--bg-surface);
+      background-image: var(--card-wash);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow), var(--specular-edge);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 20px;
+      transition: border-color 0.25s ease, box-shadow 0.3s var(--ease-spring), transform 0.3s var(--ease-spring);
+    }
+
+    .specular-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(360px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(52, 211, 153, 0.08), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .specular-card:hover::before { opacity: 1; }
+
+    /* Hero */
+    .hero {
+      padding: 24px 24px 20px;
+      margin-bottom: 18px;
+      display: grid;
+      gap: 16px;
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+        align-items: center;
+        gap: 24px;
+      }
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border-light);
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .trust-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--emerald-bright);
+      flex-shrink: 0;
+      box-shadow: 0 0 8px var(--emerald-bright);
+    }
+
+    .hero-title {
+      margin: 10px 0 8px;
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3.6vw, 38px);
+      font-weight: 800;
+      line-height: 1.09;
+      letter-spacing: -0.032em;
+      background: var(--title-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-title .muted-ink {
+      color: var(--title-muted-ink);
+      -webkit-text-fill-color: var(--title-muted-ink);
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 64ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* Quick verdict banner inside hero */
+    .verdict-box {
+      border-radius: 14px;
+      border: 1px solid var(--glass-border-light);
+      background: var(--bg-subcard);
+      padding: 16px;
+      box-shadow: var(--specular-edge);
+    }
+
+    .verdict-box.is-void {
+      border-color: var(--rose-border);
+      background: linear-gradient(160deg, var(--rose-soft) 0%, var(--bg-subcard) 72%);
+    }
+
+    .verdict-box.is-caution {
+      border-color: rgba(245, 158, 11, 0.36);
+      background: linear-gradient(160deg, var(--amber-soft) 0%, var(--bg-subcard) 72%);
+    }
+
+    .verdict-box.is-pass {
+      border-color: var(--glass-border-light);
+      background: linear-gradient(160deg, var(--emerald-soft) 0%, var(--bg-subcard) 72%);
+    }
+
+    .verdict-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald-bright);
+    }
+
+    .verdict-box.is-void .verdict-kicker { color: var(--accent-rose); }
+    .verdict-box.is-caution .verdict-kicker { color: var(--accent-amber); }
+
+    .verdict-headline {
+      margin: 4px 0 6px;
+      font-family: var(--font-display);
+      font-size: clamp(19px, 2.2vw, 24px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .verdict-detail {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .verdict-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .vm-item { min-width: 0; }
+    .vm-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+    }
+    .vm-val {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+      background: var(--emerald-soft);
+      border: 1px solid var(--glass-border-light);
+      border-radius: 6px;
+      padding: 2px 7px;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .card-desc {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Regime selector */
+    .regime-card { margin-bottom: 18px; }
+
+    .regime-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .regime-grid { grid-template-columns: 1fr; }
+    }
+
+    .regime-btn {
+      text-align: left;
+      padding: 14px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-subcard);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-spring), border-color 0.2s ease, background 0.2s ease;
+      font-family: var(--font-body);
+    }
+
+    .regime-btn:hover {
+      border-color: var(--glass-border-light);
+      transform: translateY(-2px);
+    }
+
+    .regime-btn.is-active {
+      border-color: var(--emerald-bright);
+      background: linear-gradient(155deg, var(--emerald-soft) 0%, var(--bg-subcard) 75%);
+      box-shadow: 0 0 0 1px var(--emerald-bright), var(--specular-edge);
+    }
+
+    .regime-btn-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--emerald-bright);
+      margin-bottom: 3px;
+    }
+
+    .regime-btn-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .regime-btn-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .regime-callout {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border-light);
+      background: var(--bg-elevated);
+      font-size: 12.2px;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    .regime-callout strong { color: var(--text-main); }
+    .regime-callout a { color: var(--emerald-bright); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .metric-card {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background-color: var(--bg-surface);
+      background-image: var(--card-wash);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--card-shadow), var(--specular-edge);
+      transition: transform 0.3s var(--ease-spring), border-color 0.25s ease, box-shadow 0.3s var(--ease-spring);
+      min-width: 0;
+    }
+
+    .metric-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--glass-border-light);
+      box-shadow: var(--card-shadow-hover), var(--specular-edge);
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1.28;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: clamp(19px, 2.2vw, 24px);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      margin-top: 5px;
+      color: var(--text-main);
+    }
+
+    .metric-value.text-emerald { color: var(--emerald-bright); }
+    .metric-value.text-amber { color: var(--accent-amber); }
+    .metric-value.text-rose { color: var(--accent-rose); }
+
+    .metric-sub {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    /* 2-Column Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: minmax(360px, 430px) minmax(0, 1fr);
+      }
+      .glass-card.sticky-panel {
+        position: sticky;
+        top: calc(82px + env(safe-area-inset-top, 0px));
+      }
+    }
+
+    /* Form Controls (iOS safe) */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 440px) {
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    input, select, textarea {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--text-main);
+      background: var(--bg-input);
+      border: 1px solid var(--glass-border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"] {
+      display: block;
+      -webkit-appearance: none;
+      appearance: none;
+      min-height: 38px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    input[type="number"] {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--emerald-bright);
+      box-shadow: 0 0 0 3px var(--emerald-soft);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 4px 0 12px;
+      cursor: pointer;
+      font-size: 12.5px;
+      color: var(--text-main);
+      user-select: none;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--emerald-bright);
+      flex-shrink: 0;
+      margin: 0;
+    }
+
+    .tier-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 10px 0 6px;
+    }
+
+    .tier-header span {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .tier-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr) 34px;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .tier-row input {
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+
+    .guard-banner {
+      display: none;
+      margin: 8px 0 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      background: var(--amber-soft);
+      font-size: 12px;
+      color: var(--text-main);
+      line-height: 1.42;
+    }
+
+    .guard-banner.is-visible { display: block; }
+    .guard-banner strong { color: var(--accent-amber); }
+
+    .dual-date-note {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px dashed var(--glass-border-light);
+      background: var(--bg-elevated);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.42;
+    }
+
+    .clocks-mini {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .mini-box {
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--glass-border);
+    }
+
+    .mini-box-label {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-dim);
+    }
+
+    .mini-box-val {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    /* Checklist Groups */
+    .audit-group {
+      margin-bottom: 14px;
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      background: var(--bg-subcard);
+      overflow: hidden;
+    }
+
+    .audit-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--glass-border);
+      background: var(--bg-elevated);
+    }
+
+    .audit-group-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .audit-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border-light);
+      color: var(--emerald-bright);
+      background: var(--emerald-soft);
+      white-space: nowrap;
+    }
+
+    .audit-pill.has-defect {
+      color: var(--accent-rose);
+      border-color: var(--rose-border);
+      background: var(--rose-soft);
+    }
+
+    .audit-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .audit-item:last-child { border-bottom: none; }
+    .audit-item.is-defect { background: rgba(244, 63, 94, 0.055); }
+    .audit-item.is-na { opacity: 0.56; }
+
+    @media (max-width: 600px) {
+      .audit-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    .cfr-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--emerald-bright);
+      background: var(--emerald-soft);
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-right: 6px;
+    }
+
+    .audit-item.is-defect .cfr-tag {
+      color: var(--accent-rose);
+      background: var(--rose-soft);
+    }
+
+    .audit-item-label {
+      font-size: 12.6px;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .seg-toggle {
+      display: inline-flex;
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-input);
+      flex-shrink: 0;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 6px 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn + .seg-btn { border-left: 1px solid var(--glass-border); }
+
+    .seg-btn.active-pass {
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+    }
+
+    .seg-btn.active-missing,
+    .seg-btn.active-inaccurate {
+      background: var(--rose-soft);
+      color: var(--accent-rose);
+    }
+
+    .seg-btn.active-na {
+      background: var(--bg-subcard);
+      color: var(--text-dim);
+    }
+
+    /* Operational triggers grid */
+    .triggers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .triggers-grid { grid-template-columns: 1fr; }
+    }
+
+    .trigger-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-elevated);
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--text-main);
+      line-height: 1.35;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .trigger-chip:hover { border-color: var(--glass-border-light); }
+    .trigger-chip input {
+      width: 15px;
+      height: 15px;
+      margin: 1px 0 0;
+      accent-color: var(--emerald-bright);
+      flex-shrink: 0;
+    }
+
+    /* Batch CSV & Table */
+    .stack-section { margin-bottom: 18px; }
+
+    .dropzone {
+      border: 1.5px dashed var(--glass-border-light);
+      border-radius: 12px;
+      background: var(--bg-subcard);
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .mapper-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      background: var(--bg-elevated);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      font-size: 12.2px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--glass-border);
+      background: var(--bg-subcard);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--glass-border);
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      border-left: 2px solid transparent;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td:first-child { border-left: 2px solid var(--emerald-bright); }
+    tbody tr:hover { background: var(--emerald-soft); }
+
+    .mono { font-family: var(--font-mono); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-pass { background: var(--emerald-soft); color: var(--emerald-bright); border: 1px solid var(--glass-border-light); }
+    .badge-warn { background: var(--amber-soft); color: var(--accent-amber); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-void { background: var(--rose-soft); color: var(--accent-rose); border: 1px solid var(--rose-border); }
+
+    /* Dispute Letter Preview */
+    .letter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 980px) {
+      .letter-grid {
+        grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+      }
+    }
+
+    .letter-paper {
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-elevated);
+      padding: 20px;
+      font-size: 12.8px;
+      line-height: 1.58;
+      color: var(--text-main);
+    }
+
+    .letter-paper pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--font-mono);
+      font-size: 11.8px;
+      line-height: 1.58;
+      color: var(--text-main);
+    }
+
+    .side-checklist {
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-subcard);
+      padding: 16px;
+    }
+
+    .side-checklist h4 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .side-checklist ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.2px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .side-checklist li { margin-bottom: 5px; }
+
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    /* Case log */
+    .case-log-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .case-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-elevated);
+      font-size: 12px;
+    }
+
+    /* Legal disclaimer */
+    .disclaimer-card {
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-subcard);
+      font-size: 11.8px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .disclaimer-card strong { color: var(--text-main); }
+    .disclaimer-card a { color: var(--emerald-bright); }
+
+    /* Advisory Attribution Footer */
+    .advisory-footer {
+      margin-top: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .advisory-footer-meta {
+      flex: 1 1 280px;
+      min-width: 0;
+    }
+
+    .advisory-footer-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+      margin-bottom: 4px;
+    }
+
+    .advisory-footer-kicker a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: rgba(16, 185, 129, 0.45);
+      text-underline-offset: 2px;
+    }
+
+    .advisory-footer-copy {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      max-width: 66ch;
+    }
+
+    .advisory-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .advisory-footer-actions .btn {
+      min-height: 44px;
+      padding: 0 14px;
+      text-decoration: none;
+    }
+
+    .page-footer {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: max(18px, calc(12px + env(safe-area-inset-bottom, 0px)));
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--emerald-bright);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--card-shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.25s var(--ease-spring);
+      z-index: 60;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Print-Only Formal Dispute PDF Layout */
+    .print-only { display: none; }
+
+    @media print {
+      @page { size: letter; margin: 0.55in; }
+      html, body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        min-height: auto !important;
+        overflow: visible !important;
+      }
+      .screen-only, .safari-top-tint, .topbar, .toast { display: none !important; }
+      .print-only { display: block !important; }
+      .container { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+      .print-sheet {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #111827;
+        font-size: 10pt;
+        line-height: 1.42;
+      }
+      .print-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 2px solid #065F46;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+      .print-header h1 {
+        font-size: 14pt;
+        margin: 0 0 2px;
+        color: #06281E;
+      }
+      .print-meta {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 8pt;
+        color: #374151;
+        text-align: right;
+      }
+      .print-summary-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .print-kpi {
+        border: 1px solid #D1D5DB;
+        border-radius: 4px;
+        padding: 6px 8px;
+        background: #F9FAFB;
+      }
+      .print-kpi-label {
+        font-size: 7.5pt;
+        text-transform: uppercase;
+        color: #4B5563;
+        font-weight: 600;
+      }
+      .print-kpi-val {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10.5pt;
+        font-weight: 700;
+        color: #111827;
+        margin-top: 2px;
+      }
+      .print-letter-body {
+        white-space: pre-wrap;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 8.6pt;
+        line-height: 1.42;
+        border: 1px solid #D1D5DB;
+        border-radius: 4px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        background: #FFFFFF;
+        color: #111827;
+      }
+      .print-disclaimer {
+        font-size: 7.5pt;
+        color: #4B5563;
+        border-top: 1px solid #D1D5DB;
+        padding-top: 6px;
+        margin-top: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="safari-top-tint" aria-hidden="true"></div>
+
+  <header class="topbar screen-only">
+    <div class="topbar-glass" aria-hidden="true"></div>
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">D&amp;D</span>
+        <div class="brand-text">
+          <div class="brand-title">D&amp;D Free-Time Clock &amp; 46 CFR Part 541 Auditor</div>
+          <span class="brand-role">FMC Part 541 · UIIA Section E.6 · Browser-Local</span>
+        </div>
+      </a>
+      <div class="topbar-actions">
+        <a href="#dispute-builder" class="btn btn-sm"><span class="btn-label-desktop">Dispute Letter</span><span aria-hidden="true">↓</span></a>
+        <a href="https://haroldjpcastro.github.io/tools/dd-dispute-auditor/" target="_blank" rel="noopener noreferrer" class="btn btn-sm"><span class="btn-label-desktop">Guide</span><span aria-hidden="true">↗</span></a>
+        <button type="button" class="btn btn-sm btn-icon-only" id="btnTheme" title="Theme: System (click to cycle)" aria-label="Cycle color theme">
+          <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="glass-card specular-card hero screen-only" aria-label="Overview">
+      <div>
+        <div class="trust-pill">
+          <span class="trust-dot" aria-hidden="true"></span>
+          <span>Zero-Upload Guarantee: All calculations stay in your browser — open DevTools Network tab to verify</span>
+        </div>
+        <h1 class="hero-title">Audit Every D&amp;D Invoice <span class="muted-ink">Before You Pay.</span></h1>
+        <p class="hero-sub">
+          Deterministic Last Free Day (LFD) clock, tiered daily rate reconciliation, binary 46 CFR §541.6 statutory checklist, and UIIA Section E.6 branching—generating citation-backed dispute notices in seconds with zero login.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary btn-wrap" id="btnLoadSampleVoid">
+            <span>Load Sample Void Invoice</span>
+            <svg class="btn-icon-nudge" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <button type="button" class="btn btn-sm" id="btnLoadSampleNvocc">Load NVOCC Sample</button>
+          <button type="button" class="btn btn-sm" id="btnLoadSampleUiia">Load UIIA Sample</button>
+          <button type="button" class="btn btn-sm" id="btnReset">Reset Form</button>
+        </div>
+      </div>
+
+      <div class="verdict-box is-pass" id="heroVerdictBox" role="status" aria-live="polite">
+        <div class="verdict-kicker" id="heroVerdictKicker">Audit Status · Ready</div>
+        <div class="verdict-headline" id="heroVerdictHeadline">Select Regime or Load Sample</div>
+        <p class="verdict-detail" id="heroVerdictDetail">
+          Click "Load Sample Void Invoice" to see an instant 46 CFR §541.6 &amp; §541.7(a) audit flagging late issuance (Day 37) and missing statutory elements.
+        </p>
+        <div class="verdict-metrics">
+          <div class="vm-item">
+            <div class="vm-label" id="heroMetricLabel1">Disputed Amount</div>
+            <div class="vm-val" id="heroMetricVal1">$0.00</div>
+          </div>
+          <div class="vm-item">
+            <div class="vm-label" id="heroMetricLabel2">Undisputed Amount</div>
+            <div class="vm-val" id="heroMetricVal2">$0.00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 1: Legal Regime & Party Selector -->
+    <section class="glass-card regime-card screen-only" id="regime-step">
+      <div class="section-head">
+        <div>
+          <span class="step-badge">Step 1 · Required First Choice</span>
+          <h2 class="card-title">Billed Party &amp; Legal Regime</h2>
+          <p class="card-desc">Different statutory clocks and dispute defenses apply depending on who is billed and by whom.</p>
+        </div>
+      </div>
+
+      <div class="regime-grid" role="radiogroup" aria-label="Select legal regime">
+        <button type="button" class="regime-btn is-active" data-regime="fmc_bco" role="radio" aria-checked="true">
+          <div class="regime-btn-kicker">Regime A · Federal Statute</div>
+          <div class="regime-btn-title">BCO / Consignee (FMC 46 CFR Part 541)</div>
+          <div class="regime-btn-note">Ocean carrier or MTO billing shipper, BCO, or consignee. 30-day clock from last accrual date (§541.7(a)).</div>
+        </button>
+
+        <button type="button" class="regime-btn" data-regime="fmc_nvocc" role="radio" aria-checked="false">
+          <div class="regime-btn-kicker">Regime A · Pass-Through</div>
+          <div class="regime-btn-title">NVOCC Pass-Through (§541.7(b))</div>
+          <div class="regime-btn-note">NVOCC re-billing D&amp;D charges. 30-day issuance clock anchors to when NVOCC received the underlying invoice.</div>
+        </button>
+
+        <button type="button" class="regime-btn" data-regime="uiia_motor" role="radio" aria-checked="false">
+          <div class="regime-btn-kicker">Regime B · Contractual</div>
+          <div class="regime-btn-title">Motor Carrier (UIIA Section E.6)</div>
+          <div class="regime-btn-note">Equipment Provider billing motor carrier for per diem / chassis. Contractual EP Addendum checks (not FMC voidance).</div>
+        </button>
+      </div>
+
+      <div class="regime-callout" id="regimeCallout"></div>
+    </section>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid screen-only" aria-label="Calculated Audit Metrics">
+      <div class="metric-card">
+        <div class="metric-label">Last Free Day (LFD)</div>
+        <div class="metric-value text-emerald" id="kpiLfd">—</div>
+        <div class="metric-sub" id="kpiLfdSub">Enter start date &amp; free days</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Billable Calendar Days</div>
+        <div class="metric-value" id="kpiBillDays">0</div>
+        <div class="metric-sub" id="kpiBillDaysSub">After LFD through return</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Recomputed vs. Billed</div>
+        <div class="metric-value" id="kpiRecomputed">$0</div>
+        <div class="metric-sub" id="kpiVarianceSub">Variance: $0.00</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label" id="kpiClockLabel">Issuance Clock (§541.7(a))</div>
+        <div class="metric-value" id="kpiClock">—</div>
+        <div class="metric-sub" id="kpiClockSub">30-calendar-day limit</div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace -->
+    <div class="workspace-grid screen-only">
+      <!-- Left Sticky Panel: Step 2 Free-Time & Tiered Accrual Clock -->
+      <section class="glass-card sticky-panel" id="clock-engine">
+        <div class="section-head">
+          <div>
+            <span class="step-badge">Step 2 · Deterministic Clock</span>
+            <h2 class="card-title">Free-Time &amp; Accrual Inputs</h2>
+            <p class="card-desc">UTC date-only math. Free time respects working days; accrual counts straight calendar days.</p>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="inpContainer">Container #</label>
+            <input type="text" id="inpContainer" placeholder="e.g. MSKU4829104">
+          </div>
+          <div class="field">
+            <label for="inpMbl">MBL / B/L #</label>
+            <input type="text" id="inpMbl" placeholder="e.g. MAEU948271604">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="inpPort">Port / Terminal</label>
+            <input type="text" id="inpPort" placeholder="e.g. Newark / APM Terminal">
+          </div>
+          <div class="field">
+            <label for="inpInvoiceNo">Invoice #</label>
+            <input type="text" id="inpInvoiceNo" placeholder="e.g. INV-2026-88412">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="inpBillingParty">Billing Party (Carrier / MTO / EP)</label>
+            <input type="text" id="inpBillingParty" placeholder="e.g. Ocean Carrier Inc.">
+          </div>
+          <div class="field">
+            <label for="inpBilledParty">Billed Party (Your Entity)</label>
+            <input type="text" id="inpBilledParty" placeholder="e.g. Acme Imports LLC">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="selChargeType">Charge Type</label>
+            <select id="selChargeType">
+              <option value="Import Demurrage">Import Demurrage</option>
+              <option value="Export Demurrage">Export Demurrage</option>
+              <option value="Detention / Per Diem">Detention / Per Diem</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inpFreeDays">Free Days Allowed</label>
+            <input type="number" id="inpFreeDays" min="0" max="60" step="1" value="4">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="selDayMode">Free-Time Day Count Mode</label>
+          <select id="selDayMode">
+            <option value="working">Working Days (Excl. Sat/Sun &amp; Port Holidays)</option>
+            <option value="calendar">Calendar Days (Incl. Weekends)</option>
+          </select>
+        </div>
+
+        <div class="field" id="holidaysWrap">
+          <label for="inpHolidays">US Port Holidays (YYYY-MM-DD, comma-separated)</label>
+          <input type="text" id="inpHolidays" value="2026-01-01, 2026-01-19, 2026-05-25, 2026-07-04, 2026-09-07, 2026-11-26, 2026-12-25">
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="inpStartDate" id="lblStartDate">Availability / Gate-Out Date</label>
+            <input type="date" id="inpStartDate">
+          </div>
+          <div class="field">
+            <label for="inpReturnDate">Return / Gate-In Date</label>
+            <input type="date" id="inpReturnDate">
+          </div>
+        </div>
+
+        <label class="check-row" for="chkOpenContainer">
+          <input type="checkbox" id="chkOpenContainer">
+          <span>Container still open / unreturned (activate live burn guard)</span>
+        </label>
+
+        <div class="guard-banner" id="openGuardBanner" role="alert">
+          <strong>Live Ticking Clock Guard:</strong> This container is marked open. Current daily burn rate is <span class="mono" id="openBurnRate">$275/day</span>. Avoid delaying physical pickup/return while disputing—resolve the clock first, then submit the written dispute.
+        </div>
+
+        <div class="field" id="nvoccAnchorWrap" style="display:none;">
+          <label for="inpNvoccReceivedDate">Date NVOCC Received Underlying Carrier Invoice (§541.7(b) Anchor)</label>
+          <input type="date" id="inpNvoccReceivedDate">
+        </div>
+
+        <div class="field" id="uiiaWindowWrap" style="display:none;">
+          <label for="inpUiiaWindow">UIIA / EP Addendum Billing Window (days, editable 30–60+)</label>
+          <input type="number" id="inpUiiaWindow" min="15" max="120" step="1" value="45">
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="inpInvoiceDate">Invoice Issue Date</label>
+            <input type="date" id="inpInvoiceDate">
+          </div>
+          <div class="field">
+            <label for="inpBilledAmount">Invoiced / Billed Amount ($)</label>
+            <input type="number" id="inpBilledAmount" min="0" step="0.01" placeholder="0.00">
+          </div>
+        </div>
+
+        <div class="tier-header">
+          <span>Tiered Daily Rate Schedule</span>
+          <button type="button" class="btn btn-sm" id="btnAddTier">+ Add Tier</button>
+        </div>
+        <div id="tierRows"></div>
+
+        <div class="clocks-mini">
+          <div class="mini-box">
+            <div class="mini-box-label" id="lblDisputeDeadline">§541.8(a) Dispute Due</div>
+            <div class="mini-box-val" id="valDisputeDeadline">—</div>
+          </div>
+          <div class="mini-box">
+            <div class="mini-box-label" id="lblResolutionDeadline">§541.8(b) Resolution Due</div>
+            <div class="mini-box-val" id="valResolutionDeadline">—</div>
+          </div>
+        </div>
+
+        <div class="dual-date-note">
+          <strong>Dual-Date &amp; Timezone Note:</strong> Dates without timestamps default to full calendar-day UTC math. Verify exact terminal gate-out/gate-in cutoffs, local port timezone, and chassis interchange receipts (EIRs) before submitting payment or withholding funds.
+        </div>
+      </section>
+
+      <!-- Right Column: Step 3 Statutory Defect Auditor + §545.5 Operational Defense Triggers -->
+      <section class="glass-card" id="audit-checklist">
+        <div class="section-head">
+          <div>
+            <span class="step-badge" id="checklistStepBadge">Step 3 · 46 CFR §541.6 Audit</span>
+            <h2 class="card-title" id="checklistTitle">17-Point Statutory Invoice Defect Checklist</h2>
+            <p class="card-desc" id="checklistDesc">Under 46 CFR §541.5, omission of any mandatory element eliminates the billed party&rsquo;s obligation to pay the charge.</p>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btnMarkAllPass">Mark All Pass</button>
+          </div>
+        </div>
+
+        <div id="checklistContainer"></div>
+
+        <div class="audit-group" style="margin-top:16px;">
+          <div class="audit-group-head">
+            <span class="audit-group-title" id="triggersTitle">Operational Defense Triggers (46 CFR §545.5 Incentive Principle)</span>
+            <span class="audit-pill" id="triggersCountPill">0 selected</span>
+          </div>
+          <div style="padding:12px 14px;">
+            <p style="margin:0 0 8px; font-size:12px; color:var(--text-muted);" id="triggersDesc">
+              Documented carrier/terminal performance failures directly challenge the <strong>§541.6(e)(2)</strong> certification. Select any that apply and attach proof.
+            </p>
+            <div class="triggers-grid" id="triggersGrid"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Step 4: Batch Container CSV Importer -->
+    <section class="glass-card stack-section screen-only" id="batch-csv">
+      <div class="section-head">
+        <div>
+          <span class="step-badge">Step 4 · Optional Bulk Triage</span>
+          <h2 class="card-title">Batch Container CSV Importer &amp; Header Mapper</h2>
+          <p class="card-desc">Parsed strictly in browser memory with PapaParse. Zero files or container records are uploaded anywhere.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="btnDownloadSampleCsv">Download Sample Batch CSV</button>
+          <button type="button" class="btn btn-sm" id="btnExportBatchCsv" disabled>Export Batch Results CSV</button>
+        </div>
+      </div>
+
+      <div class="dropzone">
+        <div>
+          <strong style="font-size:13px;">Upload D&amp;D Invoice CSV</strong>
+          <div style="font-size:12px; color:var(--text-muted);">Map your columns below to audit dozens of containers in one click.</div>
+        </div>
+        <div>
+          <input type="file" id="csvFileInput" accept=".csv,text/csv" style="width:auto; max-width:260px;">
+        </div>
+      </div>
+
+      <div id="csvMapperWrap" style="display:none;">
+        <div class="mapper-grid" id="csvMapperGrid"></div>
+        <div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnRunBatchAudit">Run Batch Audit</button>
+          <span id="batchSummaryText" style="font-size:12px; color:var(--text-muted); align-self:center;"></span>
+        </div>
+      </div>
+
+      <div class="table-wrap" id="batchTableWrap" style="display:none;">
+        <table>
+          <thead>
+            <tr>
+              <th>Container</th>
+              <th>MBL</th>
+              <th>Regime</th>
+              <th>LFD</th>
+              <th>Bill Days</th>
+              <th>Recomputed</th>
+              <th>Billed</th>
+              <th>Variance</th>
+              <th>Issue Delay</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="batchTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Step 5: Formal Dispute Letter & Export Engine -->
+    <section class="glass-card stack-section screen-only" id="dispute-builder">
+      <div class="section-head">
+        <div>
+          <span class="step-badge">Step 5 · Executive-Ready Artifact</span>
+          <h2 class="card-title">Formal Dispute Notice &amp; Export Engine</h2>
+          <p class="card-desc">Dynamically cites only the exact failed clauses, date math, undisputed vs. disputed dollar breakdown, and response deadline.</p>
+        </div>
+      </div>
+
+      <div class="export-bar">
+        <button type="button" class="btn btn-primary btn-sm" id="btnCopyLetter">Copy Email Draft</button>
+        <button type="button" class="btn btn-sm" id="btnPrintPdf">Print / Save PDF</button>
+        <button type="button" class="btn btn-sm" id="btnSaveCase">Save to Local Case Log</button>
+        <button type="button" class="btn btn-sm" id="btnExportJson">Export JSON Backup</button>
+        <button type="button" class="btn btn-sm" id="btnImportJson">Import JSON</button>
+        <input type="file" id="jsonImportInput" accept=".json,application/json" style="display:none;">
+        <button type="button" class="btn btn-sm" id="btnExportSummaryCsv">Export Summary CSV</button>
+      </div>
+
+      <div class="letter-grid">
+        <div class="letter-paper">
+          <pre id="disputeLetterPre"></pre>
+        </div>
+        <aside class="side-checklist">
+          <h4>Attached-Evidence Checklist</h4>
+          <ul id="evidenceList"></ul>
+          <hr style="border:none; border-top:1px solid var(--glass-border); margin:14px 0;">
+          <h4>Local Case Log (<span id="caseLogCount">0</span>)</h4>
+          <p style="margin:0 0 8px; font-size:11.5px; color:var(--text-dim);">Stored locally in your browser via <code>localStorage</code>. Zero server sync.</p>
+          <div class="case-log-list" id="caseLogList"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Mandatory Legal Disclaimer -->
+    <div class="disclaimer-card screen-only">
+      <strong>Legal &amp; Operational Disclaimer:</strong> This tool is an educational and operational invoice-audit utility—it is <strong>not legal advice</strong>, does not create an attorney-client relationship, and does not guarantee invoice dismissal or waiver. Verify the governing tariff, service contract, equipment provider (EP) addendum, current <a href="https://www.ecfr.gov/current/title-46/chapter-IV/subchapter-B/part-541" target="_blank" rel="noopener noreferrer">eCFR 46 CFR Part 541</a> text, and <a href="https://uiia.intermodal.org/" target="_blank" rel="noopener noreferrer">UIIA rules</a> before withholding payment. Note: 46 CFR §541.4 was vacated on Sept 23, 2025 and removed effective Dec 29, 2025; this tool does not cite §541.4 as an active billing bar.
+    </div>
+
+    <!-- Advisory Attribution Footer -->
+    <aside class="glass-card advisory-footer screen-only" aria-label="Architect Attribution">
+      <div class="advisory-footer-meta">
+        <div class="advisory-footer-kicker">
+          Engineered by <a href="https://haroldjpcastro.github.io/" target="_blank" rel="noopener noreferrer">Harold Castro</a> · Strategic Operations &amp; AI Systems Architect
+        </div>
+        <p class="advisory-footer-copy">
+          Auditing freight leakage, D&amp;D disputes, or 3PL billing across container workflows? Let&rsquo;s map where deterministic controls can reclaim margin.
+        </p>
+      </div>
+      <div class="advisory-footer-actions">
+        <a href="https://haroldjpcastro.github.io/" target="_blank" rel="noopener noreferrer" class="btn">Portfolio</a>
+        <a href="https://calendar.app.google/KG8VgEm2BWaaafAU6" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <span>Book Supply Chain Ops Audit</span>
+          <svg class="btn-icon-nudge" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </aside>
+
+    <footer class="page-footer screen-only">
+      Built for US Ocean Container Importers, Operations Leaders &amp; Drayage Teams · Companion Guide:
+      <a href="https://haroldjpcastro.github.io/tools/dd-dispute-auditor/" target="_blank" rel="noopener noreferrer" style="color:var(--emerald-bright);">haroldjpcastro.github.io/tools/dd-dispute-auditor/</a>
+    </footer>
+
+    <!-- Print-Only PDF Sheet -->
+    <section class="print-only print-sheet" id="printSheet" aria-hidden="true">
+      <div class="print-header">
+        <div>
+          <h1 id="printTitle">Formal Demurrage &amp; Detention Dispute Notice</h1>
+          <div style="font-size:9pt; color:#4B5563;" id="printSubtitle">Generated locally via D&amp;D Free-Time Clock &amp; 46 CFR Part 541 Auditor</div>
+        </div>
+        <div class="print-meta" id="printMeta"></div>
+      </div>
+      <div class="print-summary-grid" id="printSummaryGrid"></div>
+      <div class="print-letter-body" id="printLetterBody"></div>
+      <div id="printEvidenceWrap" style="margin-bottom:8px;">
+        <div style="font-weight:700; font-size:9pt; margin-bottom:4px;">Attached Evidence Checklist</div>
+        <ul id="printEvidenceList" style="margin:0; padding-left:18px; font-size:8.5pt;"></ul>
+      </div>
+      <div class="print-disclaimer">
+        Disclaimer: Operational audit draft generated from user-entered data. Not legal advice; verify governing tariffs, service contracts, EP addenda, eCFR 46 CFR Part 541 (note §541.4 removed Dec 29, 2025), and UIIA provisions before withholding payment.
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= THEME ENGINE (System -> Dark -> Light) ================= */
+      const THEME_MODES = ['system', 'dark', 'light'];
+      const sysMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+      let themeMode = 'system';
+      try {
+        const saved = localStorage.getItem('app_theme');
+        if (THEME_MODES.includes(saved)) themeMode = saved;
+      } catch (_) {}
+
+      const THEME_ICONS = {
+        system: '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
+        dark: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+        light: '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+      };
+
+      function applyTheme(mode) {
+        themeMode = mode;
+        const resolved = mode === 'system' ? (sysMedia && sysMedia.matches ? 'light' : 'dark') : mode;
+        document.documentElement.setAttribute('data-theme', resolved);
+        const bgHex = resolved === 'light' ? '#F3F7F5' : '#060A08';
+        document.documentElement.style.backgroundColor = bgHex;
+        const metaTheme = document.getElementById('metaThemeColor');
+        if (metaTheme) metaTheme.setAttribute('content', bgHex);
+        const btn = document.getElementById('btnTheme');
+        const icon = document.getElementById('themeIcon');
+        if (icon) icon.innerHTML = THEME_ICONS[mode];
+        if (btn) {
+          const label = `Theme: ${mode[0].toUpperCase() + mode.slice(1)} (${resolved})`;
+          btn.title = label + ' — click to cycle';
+          btn.setAttribute('aria-label', label);
+        }
+        try { localStorage.setItem('app_theme', mode); } catch (_) {}
+      }
+
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        const next = THEME_MODES[(THEME_MODES.indexOf(themeMode) + 1) % THEME_MODES.length];
+        applyTheme(next);
+      });
+
+      if (sysMedia && sysMedia.addEventListener) {
+        sysMedia.addEventListener('change', () => {
+          if (themeMode === 'system') applyTheme('system');
+        });
+      }
+      applyTheme(themeMode);
+
+      /* Cursor spotlight on specular cards */
+      document.querySelectorAll('.specular-card').forEach(card => {
+        card.addEventListener('pointermove', e => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+      /* ================= REGULATORY DATA ================= */
+      const FMC_GROUPS = [
+        {
+          id: 'identifying',
+          title: '1. Identifying Info',
+          items: [
+            { id: '541_6_a_1', ref: '§541.6(a)(1)', label: 'Bill of Lading number(s)' },
+            { id: '541_6_a_2', ref: '§541.6(a)(2)', label: 'Container number(s)' },
+            { id: '541_6_a_3', ref: '§541.6(a)(3)', label: 'Port(s) of discharge (for imports)', importOnly: true },
+            { id: '541_6_a_4', ref: '§541.6(a)(4)', label: 'Basis explaining why the billed party is the proper party of interest liable for the charge' }
+          ]
+        },
+        {
+          id: 'timing',
+          title: '2. Timing Info',
+          items: [
+            { id: '541_6_b_1', ref: '§541.6(b)(1)', label: 'Invoice date' },
+            { id: '541_6_b_2', ref: '§541.6(b)(2)', label: 'Invoice due date' },
+            { id: '541_6_b_3', ref: '§541.6(b)(3)', label: 'Allowed free time in days' },
+            { id: '541_6_b_4', ref: '§541.6(b)(4)', label: 'Start date of free time' },
+            { id: '541_6_b_5', ref: '§541.6(b)(5)', label: 'End date of free time' },
+            { id: '541_6_b_6', ref: '§541.6(b)(6)', label: 'Container availability date (imports)', importOnly: true },
+            { id: '541_6_b_7', ref: '§541.6(b)(7)', label: 'Earliest return date (exports)', exportOnly: true },
+            { id: '541_6_b_8', ref: '§541.6(b)(8)', label: 'Specific date(s) for which demurrage and/or detention were charged' }
+          ]
+        },
+        {
+          id: 'rate',
+          title: '3. Rate Info',
+          items: [
+            { id: '541_6_c_1', ref: '§541.6(c)(1)', label: 'Total amount due' },
+            { id: '541_6_c_2', ref: '§541.6(c)(2)', label: 'Applicable rule (tariff name & rule #, terminal schedule, service contract # & section, or negotiated arrangement)' },
+            { id: '541_6_c_3', ref: '§541.6(c)(3)', label: 'Specific daily rate(s) per the applicable tariff rule or service contract' }
+          ]
+        },
+        {
+          id: 'dispute',
+          title: '4. Dispute Info',
+          items: [
+            { id: '541_6_d_1', ref: '§541.6(d)(1)', label: 'Email, phone, or contact info for questions / fee mitigation, refund, or waiver requests' },
+            { id: '541_6_d_2', ref: '§541.6(d)(2)', label: 'Digital means (URL, QR code, or digital watermark) pointing to publicly accessible documentation requirements' },
+            { id: '541_6_d_3', ref: '§541.6(d)(3)', label: 'Defined timeframes compliant with Part 541 for requesting and resolving mitigation/waiver' }
+          ]
+        },
+        {
+          id: 'certifications',
+          title: '5. Certifications',
+          items: [
+            { id: '541_6_e_1', ref: '§541.6(e)(1)', label: 'Statement that charges comply with FMC rules including Part 541 and 46 CFR §545.5' },
+            { id: '541_6_e_2', ref: '§541.6(e)(2)', label: "Statement that the billing party's performance did not cause or contribute to the underlying charges" }
+          ]
+        }
+      ];
+
+      const UIIA_GROUPS = [
+        {
+          id: 'uiia_e6',
+          title: 'UIIA Section E.6 & EP Addendum Checks (Contractual)',
+          items: [
+            { id: 'uiia_eir', ref: 'UIIA E.6(a)', label: 'Equipment ID & Interchange receipt (EIR) match billed container/chassis' },
+            { id: 'uiia_ts', ref: 'UIIA E.6(b)', label: 'Accurate gate-out / gate-in timestamps verified against terminal records' },
+            { id: 'uiia_ft', ref: 'EP Addendum', label: 'Free-time calculation matches governing EP Addendum (note: chassis often has 0 free days)' },
+            { id: 'uiia_rate', ref: 'EP Addendum', label: 'Daily per-diem / chassis rate schedule matches active addendum rate sheet' },
+            { id: 'uiia_time', ref: 'EP Addendum', label: 'Invoice billed within governing EP Addendum issuance window (commonly 30–60 days)' },
+            { id: 'uiia_disp', ref: 'UIIA E.6(f)', label: 'Written dispute notice submitted within 30 days of invoice date per Section E.6.f' }
+          ]
+        }
+      ];
+
+      const DEFENSE_TRIGGERS = [
+        { id: 'no_appts', label: 'No empty-return appointment slots', evidence: 'Timestamped terminal portal screenshots showing zero available empty-return slots' },
+        { id: 'dual_lockout', label: 'Dual-transaction lockout', evidence: 'Dispatch log & terminal notice requiring dual move with no matching import load' },
+        { id: 'chassis_shortage', label: 'Chassis shortage', evidence: 'Pool status screenshot / email from IEP confirming chassis unavailability' },
+        { id: 'port_closure', label: 'Port / terminal closure', evidence: 'Official terminal advisory or weather/labor closure notice covering disputed date(s)' },
+        { id: 'rolled_vessel', label: 'Rolled vessel / ERD change', evidence: 'Carrier booking update / Earliest Return Date change email notice' },
+        { id: 'customs_hold', label: 'Customs / exam hold mismatch', evidence: 'CBP release confirmation or terminal hold screenshot vs. billed accrual dates' }
+      ];
+
+      /* ================= STATE ================= */
+      const STORAGE_KEY = 'dd_audit_cases_v1';
+      let state = {
+        regime: 'fmc_bco',
+        tiers: [
+          { from: 1, to: 4, rate: 175 },
+          { from: 5, to: '', rate: 275 }
+        ],
+        checks: {},
+        triggers: {},
+        csvRows: [],
+        csvHeaders: [],
+        batchResults: []
+      };
+
+      function initDefaultChecks() {
+        FMC_GROUPS.forEach(g => g.items.forEach(item => { state.checks[item.id] = 'pass'; }));
+        UIIA_GROUPS.forEach(g => g.items.forEach(item => { state.checks[item.id] = 'pass'; }));
+      }
+      initDefaultChecks();
+
+      /* ================= PURE UTC DATE MATH ================= */
+      function parseDateUTC(iso) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso.trim())) return null;
+        const [y, m, d] = iso.trim().split('-').map(Number);
+        return new Date(Date.UTC(y, m - 1, d));
+      }
+
+      function formatDateUTC(date) {
+        if (!date || isNaN(date.getTime())) return '';
+        const y = date.getUTCFullYear();
+        const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(date.getUTCDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function addDaysUTC(date, days) {
+        const d = new Date(date.getTime());
+        d.setUTCDate(d.getUTCDate() + days);
+        return d;
+      }
+
+      function diffDaysUTC(later, earlier) {
+        return Math.round((later.getTime() - earlier.getTime()) / 86400000);
+      }
+
+      function todayUTC() {
+        const now = new Date();
+        return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+      }
+
+      function getHolidaySet() {
+        const raw = document.getElementById('inpHolidays').value || '';
+        const set = new Set();
+        raw.split(/[,\s]+/).forEach(s => {
+          if (/^\d{4}-\d{2}-\d{2}$/.test(s.trim())) set.add(s.trim());
+        });
+        return set;
+      }
+
+      /**
+       * Computes Last Free Day (LFD).
+       * Free time starts on startDate (inclusive as Day 1).
+       * Working mode skips Sat (6), Sun (0), and holidays.
+       */
+      function computeLFD(startIso, freeDays, dayMode, holidaySet) {
+        const start = parseDateUTC(startIso);
+        if (!start) return null;
+        const n = Math.max(0, parseInt(freeDays, 10) || 0);
+        if (n === 0) return addDaysUTC(start, -1);
+
+        let counted = 0;
+        let cur = new Date(start.getTime());
+        while (counted < n) {
+          const dow = cur.getUTCDay();
+          const iso = formatDateUTC(cur);
+          const isWorkday = dayMode === 'calendar' || (dow !== 0 && dow !== 6 && !holidaySet.has(iso));
+          if (isWorkday) {
+            counted++;
+            if (counted === n) return cur;
+          }
+          cur = addDaysUTC(cur, 1);
+        }
+        return cur;
+      }
+
+      /**
+       * Computes tiered D&D charge for billable calendar days.
+       */
+      function computeTieredCharge(billableDays, tiers) {
+        if (billableDays <= 0) return { total: 0, breakdown: [], lastRate: tiers.length ? (Number(tiers[tiers.length - 1].rate) || 0) : 0 };
+        const sorted = [...tiers]
+          .map(t => ({
+            from: Math.max(1, parseInt(t.from, 10) || 1),
+            to: t.to === '' || t.to === null || t.to === undefined ? Infinity : parseInt(t.to, 10),
+            rate: Math.max(0, Number(t.rate) || 0)
+          }))
+          .sort((a, b) => a.from - b.from);
+
+        let total = 0;
+        const breakdown = [];
+        for (const tier of sorted) {
+          if (billableDays < tier.from) continue;
+          const endDay = Math.min(billableDays, tier.to);
+          const daysInTier = Math.max(0, endDay - tier.from + 1);
+          if (daysInTier > 0) {
+            const sub = daysInTier * tier.rate;
+            total += sub;
+            breakdown.push({ from: tier.from, to: endDay, days: daysInTier, rate: tier.rate, subtotal: sub });
+          }
+        }
+        const lastRate = sorted.length ? sorted[sorted.length - 1].rate : 0;
+        return { total, breakdown, lastRate };
+      }
+
+      function fmtMoney(n) {
+        const val = Number(n) || 0;
+        return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtMoneyShort(n) {
+        const val = Number(n) || 0;
+        return '$' + val.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(val) ? 0 : 2, maximumFractionDigits: 2 });
+      }
+
+      function isApplicableItem(item, chargeType) {
+        if (item.importOnly && chargeType === 'Export Demurrage') return false;
+        if (item.exportOnly && chargeType !== 'Export Demurrage') return false;
+        return true;
+      }
+
+      /* ================= TOAST ================= */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('is-show'), 2800);
+      }
+
+      /* ================= RENDER TIERS ================= */
+      function renderTiers() {
+        const wrap = document.getElementById('tierRows');
+        wrap.innerHTML = '';
+        state.tiers.forEach((tier, idx) => {
+          const row = document.createElement('div');
+          row.className = 'tier-row';
+          row.innerHTML = `
+            <input type="number" min="1" step="1" value="${tier.from}" aria-label="Tier start day" data-tier="${idx}" data-field="from" placeholder="From">
+            <input type="number" min="1" step="1" value="${tier.to}" aria-label="Tier end day" data-tier="${idx}" data-field="to" placeholder="To (∞)">
+            <input type="number" min="0" step="0.01" value="${tier.rate}" aria-label="Daily rate USD" data-tier="${idx}" data-field="rate" placeholder="$/day">
+            <button type="button" class="btn btn-sm btn-danger" style="padding:0; min-height:32px;" aria-label="Remove tier" data-remove-tier="${idx}">×</button>
+          `;
+          wrap.appendChild(row);
+        });
+
+        wrap.querySelectorAll('input').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const idx = Number(inp.dataset.tier);
+            const field = inp.dataset.field;
+            state.tiers[idx][field] = inp.value === '' ? '' : Number(inp.value);
+            recomputeAll();
+          });
+        });
+
+        wrap.querySelectorAll('[data-remove-tier]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.tiers.length <= 1) return;
+            state.tiers.splice(Number(btn.dataset.removeTier), 1);
+            renderTiers();
+            recomputeAll();
+          });
+        });
+      }
+
+      document.getElementById('btnAddTier').addEventListener('click', () => {
+        const last = state.tiers[state.tiers.length - 1];
+        const nextFrom = last && last.to ? Number(last.to) + 1 : (last ? Number(last.from) + 4 : 1);
+        state.tiers.push({ from: nextFrom, to: '', rate: 275 });
+        renderTiers();
+        recomputeAll();
+      });
+
+      /* ================= RENDER CHECKLIST ================= */
+      function renderChecklist() {
+        const isUiia = state.regime === 'uiia_motor';
+        const chargeType = document.getElementById('selChargeType').value;
+        const groups = isUiia ? UIIA_GROUPS : FMC_GROUPS;
+
+        document.getElementById('checklistStepBadge').textContent = isUiia ? 'Step 3 · UIIA Section E.6 Audit' : 'Step 3 · 46 CFR §541.6 Audit';
+        document.getElementById('checklistTitle').textContent = isUiia
+          ? 'Contractual UIIA Section E.6 & EP Addendum Checklist'
+          : '17-Point Statutory Invoice Defect Checklist';
+        document.getElementById('checklistDesc').innerHTML = isUiia
+          ? 'Contractual equipment-provider audit checks. Verify exact terms against your governing EP Addendum at <a href="https://uiia.intermodal.org/" target="_blank" rel="noopener noreferrer" style="color:var(--emerald-bright);">uiia.intermodal.org</a>.'
+          : 'Under <strong>46 CFR §541.5</strong>, omission of any required minimum data element under §541.6 eliminates the billed party&rsquo;s obligation to pay the charge.';
+
+        const container = document.getElementById('checklistContainer');
+        container.innerHTML = '';
+
+        groups.forEach(group => {
+          let defectCount = 0;
+          let applicableCount = 0;
+          group.items.forEach(item => {
+            if (!isApplicableItem(item, chargeType)) return;
+            applicableCount++;
+            const val = state.checks[item.id] || 'pass';
+            if (val === 'missing' || val === 'inaccurate') defectCount++;
+          });
+
+          const gEl = document.createElement('div');
+          gEl.className = 'audit-group';
+          gEl.innerHTML = `
+            <div class="audit-group-head">
+              <span class="audit-group-title">${group.title}</span>
+              <span class="audit-pill ${defectCount > 0 ? 'has-defect' : ''}">
+                ${defectCount > 0 ? `${defectCount} defect${defectCount > 1 ? 's' : ''}` : `${applicableCount}/${applicableCount} pass`}
+              </span>
+            </div>
+          `;
+
+          group.items.forEach(item => {
+            const applicable = isApplicableItem(item, chargeType);
+            const cur = applicable ? (state.checks[item.id] || 'pass') : 'na';
+            const row = document.createElement('div');
+            row.className = 'audit-item' + (cur === 'missing' || cur === 'inaccurate' ? ' is-defect' : '') + (!applicable ? ' is-na' : '');
+
+            const togglesHtml = applicable
+              ? `
+                <div class="seg-toggle" role="group" aria-label="${item.ref} status">
+                  <button type="button" class="seg-btn ${cur === 'pass' ? 'active-pass' : ''}" data-chk="${item.id}" data-val="pass">PASS</button>
+                  <button type="button" class="seg-btn ${cur === 'missing' ? 'active-missing' : ''}" data-chk="${item.id}" data-val="missing">MISSING</button>
+                  <button type="button" class="seg-btn ${cur === 'inaccurate' ? 'active-inaccurate' : ''}" data-chk="${item.id}" data-val="inaccurate">INACC.</button>
+                </div>`
+              : `<span class="seg-toggle"><span class="seg-btn active-na">N/A</span></span>`;
+
+            row.innerHTML = `
+              <div class="audit-item-label">
+                <span class="cfr-tag">${item.ref}</span>${item.label}
+              </div>
+              ${togglesHtml}
+            `;
+            gEl.appendChild(row);
+          });
+
+          container.appendChild(gEl);
+        });
+
+        container.querySelectorAll('[data-chk]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.checks[btn.dataset.chk] = btn.dataset.val;
+            renderChecklist();
+            recomputeAll();
+          });
+        });
+
+        document.getElementById('triggersTitle').textContent = isUiia
+          ? 'Operational Defense Triggers (Contractual Dispute Support)'
+          : 'Operational Defense Triggers (46 CFR §545.5 Incentive Principle)';
+        document.getElementById('triggersDesc').innerHTML = isUiia
+          ? 'Documented terminal or equipment-provider failures supporting a contractual per-diem dispute under your EP Addendum.'
+          : 'Documented carrier/terminal performance failures directly challenge the <strong>§541.6(e)(2)</strong> certification. Select any that apply and attach proof.';
+      }
+
+      function renderTriggers() {
+        const grid = document.getElementById('triggersGrid');
+        grid.innerHTML = '';
+        DEFENSE_TRIGGERS.forEach(t => {
+          const lbl = document.createElement('label');
+          lbl.className = 'trigger-chip';
+          lbl.innerHTML = `
+            <input type="checkbox" data-trigger="${t.id}" ${state.triggers[t.id] ? 'checked' : ''}>
+            <span>${t.label}</span>
+          `;
+          grid.appendChild(lbl);
+        });
+
+        grid.querySelectorAll('[data-trigger]').forEach(chk => {
+          chk.addEventListener('change', () => {
+            state.triggers[chk.dataset.trigger] = chk.checked;
+            recomputeAll();
+          });
+        });
+      }
+
+      document.getElementById('btnMarkAllPass').addEventListener('click', () => {
+        const groups = state.regime === 'uiia_motor' ? UIIA_GROUPS : FMC_GROUPS;
+        groups.forEach(g => g.items.forEach(item => { state.checks[item.id] = 'pass'; }));
+        renderChecklist();
+        recomputeAll();
+        showToast('All checklist items marked PASS.');
+      });
+
+      /* ================= REGIME SWITCHING ================= */
+      function setRegime(regime) {
+        state.regime = regime;
+        document.querySelectorAll('.regime-btn').forEach(btn => {
+          const active = btn.dataset.regime === regime;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-checked', String(active));
+        });
+
+        const nvoccWrap = document.getElementById('nvoccAnchorWrap');
+        const uiiaWrap = document.getElementById('uiiaWindowWrap');
+        const callout = document.getElementById('regimeCallout');
+
+        nvoccWrap.style.display = regime === 'fmc_nvocc' ? 'flex' : 'none';
+        uiiaWrap.style.display = regime === 'uiia_motor' ? 'flex' : 'none';
+
+        if (regime === 'fmc_bco') {
+          callout.innerHTML = '<strong>FMC 46 CFR Part 541 (§541.5–§541.8) Active:</strong> Ocean carriers &amp; MTOs must issue invoices within <strong>30 calendar days</strong> of the last accrual date (<strong>§541.7(a)</strong>) with all required §541.6 elements. <em>2025 Legal Update:</em> 46 CFR §541.4 was vacated Sept 23, 2025 and removed Dec 29, 2025—all other Part 541 rules remain in force, including §541.6(a)(4).';
+          document.getElementById('kpiClockLabel').textContent = 'Issuance Clock (§541.7(a))';
+          document.getElementById('lblDisputeDeadline').textContent = '§541.8(a) Dispute Due';
+          document.getElementById('lblResolutionDeadline').textContent = '§541.8(b) Resolution Due';
+        } else if (regime === 'fmc_nvocc') {
+          callout.innerHTML = '<strong>NVOCC Pass-Through (§541.7(b)) Active:</strong> An NVOCC must issue its invoice within <strong>30 calendar days of receiving the underlying carrier/terminal invoice</strong>—not the last accrual date. Enter the underlying receipt date below.';
+          document.getElementById('kpiClockLabel').textContent = 'NVOCC Clock (§541.7(b))';
+          document.getElementById('lblDisputeDeadline').textContent = '§541.8(a) Dispute Due';
+          document.getElementById('lblResolutionDeadline').textContent = '§541.8(b) Resolution Due';
+        } else {
+          callout.innerHTML = '<strong>UIIA Section E.6 (Contractual) Active:</strong> Following removal of §541.4, equipment-provider billing of motor carriers is governed contractually by UIIA and the EP Addendum (<em>not</em> FMC statutory voidance). Typical defaults: 2–4 working free days for containers, <strong>0 free days for chassis</strong>, 30-day written dispute window (UIIA E.6.f).';
+          document.getElementById('kpiClockLabel').textContent = 'UIIA / EP Billing Window';
+          document.getElementById('lblDisputeDeadline').textContent = 'UIIA E.6(f) Dispute Due';
+          document.getElementById('lblResolutionDeadline').textContent = 'Suggested Response Due';
+        }
+
+        renderChecklist();
+        recomputeAll();
+      }
+
+      document.querySelectorAll('.regime-btn').forEach(btn => {
+        btn.addEventListener('click', () => setRegime(btn.dataset.regime));
+      });
+
+      /* ================= MAIN COMPUTATION & RENDER ================= */
+      function getFormSnapshot() {
+        return {
+          regime: state.regime,
+          container: document.getElementById('inpContainer').value.trim(),
+          mbl: document.getElementById('inpMbl').value.trim(),
+          port: document.getElementById('inpPort').value.trim(),
+          invoiceNo: document.getElementById('inpInvoiceNo').value.trim(),
+          billingParty: document.getElementById('inpBillingParty').value.trim(),
+          billedParty: document.getElementById('inpBilledParty').value.trim(),
+          chargeType: document.getElementById('selChargeType').value,
+          freeDays: parseInt(document.getElementById('inpFreeDays').value, 10) || 0,
+          dayMode: document.getElementById('selDayMode').value,
+          holidays: document.getElementById('inpHolidays').value.trim(),
+          startDate: document.getElementById('inpStartDate').value,
+          returnDate: document.getElementById('inpReturnDate').value,
+          isOpen: document.getElementById('chkOpenContainer').checked,
+          nvoccReceivedDate: document.getElementById('inpNvoccReceivedDate').value,
+          uiiaWindow: parseInt(document.getElementById('inpUiiaWindow').value, 10) || 45,
+          invoiceDate: document.getElementById('inpInvoiceDate').value,
+          billedAmount: parseFloat(document.getElementById('inpBilledAmount').value) || 0,
+          tiers: JSON.parse(JSON.stringify(state.tiers)),
+          checks: { ...state.checks },
+          triggers: { ...state.triggers }
+        };
+      }
+
+      function computeAudit(snap) {
+        const isUiia = snap.regime === 'uiia_motor';
+        const holidaySet = new Set();
+        (snap.holidays || '').split(/[,\s]+/).forEach(s => {
+          if (/^\d{4}-\d{2}-\d{2}$/.test(s.trim())) holidaySet.add(s.trim());
+        });
+
+        const lfdDate = computeLFD(snap.startDate, snap.freeDays, snap.dayMode, holidaySet);
+        const endDate = snap.isOpen ? todayUTC() : parseDateUTC(snap.returnDate);
+        let billableDays = 0;
+        if (lfdDate && endDate) {
+          billableDays = Math.max(0, diffDaysUTC(endDate, lfdDate));
+        }
+
+        const chargeCalc = computeTieredCharge(billableDays, snap.tiers);
+        const variance = snap.billedAmount - chargeCalc.total;
+
+        // Issuance clock anchor
+        let clockAnchorDate = null;
+        let clockAnchorLabel = '';
+        let clockLimit = 30;
+        if (snap.regime === 'fmc_bco') {
+          clockAnchorDate = endDate;
+          clockAnchorLabel = 'Last Accrual / Return Date';
+          clockLimit = 30;
+        } else if (snap.regime === 'fmc_nvocc') {
+          clockAnchorDate = parseDateUTC(snap.nvoccReceivedDate);
+          clockAnchorLabel = 'Date NVOCC Received Underlying Invoice';
+          clockLimit = 30;
+        } else {
+          clockAnchorDate = endDate;
+          clockAnchorLabel = 'Interchange / Return Date';
+          clockLimit = snap.uiiaWindow || 45;
+        }
+
+        const invDate = parseDateUTC(snap.invoiceDate);
+        let issuanceDays = null;
+        let isLateIssuance = false;
+        if (invDate && clockAnchorDate) {
+          issuanceDays = diffDaysUTC(invDate, clockAnchorDate);
+          isLateIssuance = issuanceDays > clockLimit;
+        }
+
+        const disputeDue = invDate ? formatDateUTC(addDaysUTC(invDate, 30)) : '—';
+        const resolutionDue = formatDateUTC(addDaysUTC(todayUTC(), 30));
+
+        // Checklist defects
+        const groups = isUiia ? UIIA_GROUPS : FMC_GROUPS;
+        const defects = [];
+        groups.forEach(g => g.items.forEach(item => {
+          if (!isApplicableItem(item, snap.chargeType)) return;
+          const st = snap.checks[item.id] || 'pass';
+          if (st === 'missing' || st === 'inaccurate') {
+            defects.push({ ref: item.ref, label: item.label, status: st.toUpperCase() });
+          }
+        }));
+
+        const activeTriggers = DEFENSE_TRIGGERS.filter(t => snap.triggers[t.id]);
+
+        // Verdict & Undisputed vs Disputed
+        let verdictType = 'pass';
+        let verdictKicker = '';
+        let verdictHeadline = '';
+        let verdictDetail = '';
+        let undisputedAmount = snap.billedAmount;
+        let disputedAmount = 0;
+
+        if (!snap.startDate && snap.billedAmount === 0) {
+          verdictType = 'pass';
+          verdictKicker = 'Audit Status · Ready';
+          verdictHeadline = 'Select Regime or Load Sample';
+          verdictDetail = 'Click "Load Sample Void Invoice" above to run a complete 46 CFR §541.6 & §541.7(a) audit instantly.';
+          undisputedAmount = 0;
+          disputedAmount = 0;
+        } else if (!isUiia) {
+          const isStatutoryVoid = defects.length > 0 || isLateIssuance;
+          if (isStatutoryVoid) {
+            verdictType = 'void';
+            verdictKicker = 'FMC 46 CFR Part 541 · Statutory Defect Flagged';
+            verdictHeadline = 'STATUTORY VOID — $0 Legal Obligation Basis';
+            const reasons = [];
+            if (isLateIssuance) reasons.push(`${snap.regime === 'fmc_nvocc' ? '§541.7(b)' : '§541.7(a)'} late issuance (Day ${issuanceDays} > 30)`);
+            if (defects.length) reasons.push(`${defects.length} §541.6 defect${defects.length > 1 ? 's' : ''}`);
+            verdictDetail = `Audit flags: ${reasons.join(' + ')}. Under §541.5 / §541.7, billed party may contest full obligation.`;
+            undisputedAmount = 0;
+            disputedAmount = snap.billedAmount;
+          } else if (Math.abs(variance) > 0.01 || activeTriggers.length > 0) {
+            verdictType = 'caution';
+            verdictKicker = 'FMC 46 CFR Part 541 · Rate / Performance Dispute';
+            verdictHeadline = activeTriggers.length > 0 ? '§545.5 Mitigation Dispute Flagged' : 'Rate Variance Detected';
+            verdictDetail = `Invoice passes §541.6 & §541.7 timing checks, but ${activeTriggers.length > 0 ? `${activeTriggers.length} §545.5 trigger(s)` : 'tiered math variance'} should be disputed.`;
+            if (activeTriggers.length > 0) {
+              undisputedAmount = 0;
+              disputedAmount = snap.billedAmount;
+            } else {
+              undisputedAmount = Math.min(snap.billedAmount, chargeCalc.total);
+              disputedAmount = Math.max(0, snap.billedAmount - chargeCalc.total);
+            }
+          } else {
+            verdictType = 'pass';
+            verdictKicker = 'FMC 46 CFR Part 541 · Compliant';
+            verdictHeadline = 'No Statutory Defects Flagged';
+            verdictDetail = 'Invoice appears timely and contains all required §541.6 elements matching recomputed tiered rates.';
+            undisputedAmount = snap.billedAmount;
+            disputedAmount = 0;
+          }
+        } else {
+          // Regime B: UIIA Contractual
+          if (defects.length > 0 || isLateIssuance || activeTriggers.length > 0 || variance > 0.01) {
+            verdictType = 'caution';
+            verdictKicker = 'UIIA Section E.6 · Contractual Dispute';
+            verdictHeadline = `${defects.length + (isLateIssuance ? 1 : 0) + activeTriggers.length} Contractual Issue(s) Flagged`;
+            const parts = [];
+            if (isLateIssuance) parts.push(`issued Day ${issuanceDays} (exceeds ${clockLimit}d EP Addendum window)`);
+            if (defects.length) parts.push(`${defects.length} addendum check(s) flagged`);
+            if (variance > 0.01) parts.push(`${fmtMoney(variance)} rate variance`);
+            if (activeTriggers.length) parts.push(`${activeTriggers.length} operational trigger(s)`);
+            verdictDetail = `Contractual grounds (not FMC statutory voidance): ${parts.join('; ')}. Verify EP Addendum at uiia.org.`;
+            if (defects.length > 0 || isLateIssuance || activeTriggers.length > 0) {
+              undisputedAmount = 0;
+              disputedAmount = snap.billedAmount;
+            } else {
+              undisputedAmount = Math.min(snap.billedAmount, chargeCalc.total);
+              disputedAmount = Math.max(0, snap.billedAmount - chargeCalc.total);
+            }
+          } else {
+            verdictType = 'pass';
+            verdictKicker = 'UIIA Section E.6 · Verified';
+            verdictHeadline = 'No Contractual Discrepancies';
+            verdictDetail = 'Charges align with entered EP Addendum free-time, billing window, and daily rate inputs.';
+            undisputedAmount = snap.billedAmount;
+            disputedAmount = 0;
+          }
+        }
+
+        return {
+          isUiia,
+          lfdDate,
+          lfdIso: lfdDate ? formatDateUTC(lfdDate) : '—',
+          endDateIso: endDate ? formatDateUTC(endDate) : '—',
+          billableDays,
+          recomputed: chargeCalc.total,
+          breakdown: chargeCalc.breakdown,
+          lastRate: chargeCalc.lastRate,
+          variance,
+          clockAnchorLabel,
+          clockLimit,
+          issuanceDays,
+          isLateIssuance,
+          disputeDue,
+          resolutionDue,
+          defects,
+          activeTriggers,
+          verdictType,
+          verdictKicker,
+          verdictHeadline,
+          verdictDetail,
+          undisputedAmount,
+          disputedAmount
+        };
+      }
+
+      function buildDisputeLetter(snap, res) {
+        const today = formatDateUTC(todayUTC());
+        const regimeTitle = snap.regime === 'fmc_bco'
+          ? 'FMC 46 CFR Part 541 (§541.5, §541.6, §541.7(a), §541.8)'
+          : snap.regime === 'fmc_nvocc'
+            ? 'FMC 46 CFR Part 541 — NVOCC Pass-Through (§541.5, §541.6, §541.7(b), §541.8)'
+            : 'UIIA Section E.6 & Governing Equipment Provider Addendum (Contractual Dispute)';
+
+        const lines = [];
+        lines.push(`Date: ${today}`);
+        lines.push(`To: ${snap.billingParty || '[Billing Party / Carrier / Equipment Provider]'} — Demurrage & Detention Dispute Desk`);
+        lines.push(`From: ${snap.billedParty || '[Billed Party / Consignee / Motor Carrier]'}`);
+        lines.push(`Subject: FORMAL ${res.isUiia ? 'CONTRACTUAL ' : ''}DISPUTE & FEE ${res.isUiia ? 'REVIEW' : 'WAIVER/MITIGATION'} REQUEST — Invoice ${snap.invoiceNo || '[Invoice #]'} | Container ${snap.container || '[Container #]'} | B/L ${snap.mbl || '[MBL #]'}`);
+        lines.push('');
+        lines.push(`Dear Billing & Dispute Team,`);
+        lines.push('');
+        lines.push(`This letter serves as formal written notice disputing ${snap.chargeType} charges billed on Invoice ${snap.invoiceNo || '[Invoice #]'} (dated ${snap.invoiceDate || '[Date]'}) for container ${snap.container || '[Container #]'} at ${snap.port || '[Port/Terminal]'}, governed by ${regimeTitle}.`);
+        lines.push('');
+        lines.push('1. FREE-TIME CLOCK & TIERED CHARGE RECONCILIATION');
+        lines.push(`   • Charge Type: ${snap.chargeType}`);
+        lines.push(`   • Free Time Allowed: ${snap.freeDays} ${snap.dayMode === 'working' ? 'working day(s) (excl. Sat/Sun & port holidays)' : 'calendar day(s)'}`);
+        lines.push(`   • Start Date (Avail. / Gate-Out): ${snap.startDate || '—'}`);
+        lines.push(`   • Last Free Day (LFD): ${res.lfdIso}`);
+        lines.push(`   • Return / Gate-In Date: ${snap.isOpen ? `${res.endDateIso} (OPEN / UNRETURNED)` : (snap.returnDate || '—')}`);
+        lines.push(`   • Billable Calendar Days: ${res.billableDays}`);
+        if (res.breakdown.length) {
+          res.breakdown.forEach(b => {
+            lines.push(`     - Days ${b.from}–${b.to} (${b.days} day${b.days > 1 ? 's' : ''} @ ${fmtMoney(b.rate)}/day): ${fmtMoney(b.subtotal)}`);
+          });
+        }
+        lines.push(`   • Recomputed Charge: ${fmtMoney(res.recomputed)}`);
+        lines.push(`   • Invoiced / Billed Amount: ${fmtMoney(snap.billedAmount)}`);
+        lines.push(`   • Rate Variance: ${res.variance >= 0 ? '+' : ''}${fmtMoney(res.variance)}`);
+        lines.push(`   • Undisputed Amount: ${fmtMoney(res.undisputedAmount)}`);
+        lines.push(`   • Disputed Amount: ${fmtMoney(res.disputedAmount)}`);
+        lines.push('');
+
+        if (!res.isUiia) {
+          lines.push('2. STATUTORY AUDIT FINDINGS (46 CFR PART 541)');
+          if (res.isLateIssuance) {
+            const cite = snap.regime === 'fmc_nvocc' ? '46 CFR §541.7(b)' : '46 CFR §541.7(a)';
+            lines.push(`   • [LATE ISSUANCE — ${cite}] Invoice issued ${res.issuanceDays} calendar days after ${res.clockAnchorLabel} (exceeds 30-calendar-day statutory deadline). Pursuant to ${cite}, the billed party has no legal obligation to pay late-issued charges.`);
+          } else if (res.issuanceDays !== null) {
+            const cite = snap.regime === 'fmc_nvocc' ? '46 CFR §541.7(b)' : '46 CFR §541.7(a)';
+            lines.push(`   • Issuance Timing (${cite}): ${res.issuanceDays} calendar day(s) after ${res.clockAnchorLabel} (within 30-day window).`);
+          }
+
+          if (res.defects.length) {
+            lines.push('   • [MISSING/INACCURATE ELEMENTS — 46 CFR §541.5 & §541.6]');
+            res.defects.forEach(d => {
+              lines.push(`     - ${d.ref} [${d.status}]: ${d.label}`);
+            });
+            lines.push('     Pursuant to 46 CFR §541.5, failure to include any required element under §541.6 eliminates the billed party\'s obligation to pay the associated charge.');
+          } else {
+            lines.push('   • Required §541.6 invoice elements: All applicable elements reviewed as PASS.');
+          }
+        } else {
+          lines.push('2. CONTRACTUAL AUDIT FINDINGS (UIIA SECTION E.6 / EP ADDENDUM)');
+          if (res.isLateIssuance) {
+            lines.push(`   • [TIMING] Invoice issued ${res.issuanceDays} calendar days after ${res.clockAnchorLabel} (exceeds configured ${res.clockLimit}-day EP Addendum billing window).`);
+          } else if (res.issuanceDays !== null) {
+            lines.push(`   • Issuance Timing: ${res.issuanceDays} calendar day(s) after ${res.clockAnchorLabel} (within ${res.clockLimit}-day window).`);
+          }
+          if (res.defects.length) {
+            res.defects.forEach(d => {
+              lines.push(`   • ${d.ref} [${d.status}]: ${d.label}`);
+            });
+          } else {
+            lines.push('   • Listed UIIA / EP Addendum checks reviewed as PASS.');
+          }
+          lines.push('   Note: This is a contractual dispute under UIIA / EP Addendum terms, not an FMC statutory voidance claim.');
+        }
+
+        if (res.activeTriggers.length) {
+          lines.push('');
+          lines.push(res.isUiia ? '3. OPERATIONAL / TERMINAL PERFORMANCE FACTORS' : '3. OPERATIONAL DEFENSE TRIGGERS (46 CFR §545.5 INCENTIVE PRINCIPLE)');
+          res.activeTriggers.forEach(t => {
+            lines.push(`   • ${t.label} — Evidence: ${t.evidence}.`);
+          });
+          if (!res.isUiia) {
+            lines.push('   These documented obstacles directly challenge any §541.6(e)(2) certification that billing-party performance did not cause or contribute to the charges.');
+          }
+        }
+
+        lines.push('');
+        lines.push(`${res.activeTriggers.length ? '4' : '3'}. REQUESTED ACTION & RESPONSE DEADLINE`);
+        if (!res.isUiia && (res.isLateIssuance || res.defects.length)) {
+          lines.push(`   Please cancel/void Invoice ${snap.invoiceNo || '[Invoice #]'} in full (${fmtMoney(res.disputedAmount)}) and issue written confirmation of a $0.00 balance.`);
+          lines.push(`   Pursuant to 46 CFR §541.8(b), please attempt to resolve this request within 30 calendar days of receipt (target date: ${res.resolutionDue}).`);
+        } else if (res.disputedAmount > 0) {
+          lines.push(`   Please issue a revised invoice or credit memo waiving the disputed amount of ${fmtMoney(res.disputedAmount)}.`);
+          lines.push(`   ${res.isUiia ? 'Please provide a written determination within 30 calendar days' : 'Pursuant to 46 CFR §541.8(b), please respond within 30 calendar days'} (target date: ${res.resolutionDue}).`);
+        } else {
+          lines.push(`   Please confirm receipt of this audit summary and retain our documentation for container ${snap.container || '[Container #]'}.`);
+        }
+
+        lines.push('');
+        lines.push('Sincerely,');
+        lines.push(`${snap.billedParty || '[Your Name / Title]'}`);
+        lines.push('[Email / Phone]');
+        return lines.join('\n');
+      }
+
+      function buildEvidenceChecklist(snap, res) {
+        const items = [
+          'Copy of contested carrier / EP invoice (PDF)',
+          'Bill of Lading & terminal availability / release record',
+          'Gate-out & gate-in Equipment Interchange Receipts (EIRs)'
+        ];
+        if (snap.regime === 'fmc_nvocc') {
+          items.push('Timestamped proof of date NVOCC received underlying carrier invoice (§541.7(b))');
+        }
+        if (snap.regime === 'uiia_motor') {
+          items.push('Active EP Addendum free-time & rate schedule from uiia.org');
+        }
+        if (res.defects.length) {
+          items.push(`Annotated invoice highlighting ${res.defects.length} missing/inaccurate ${res.isUiia ? 'addendum' : '§541.6'} item(s)`);
+        }
+        res.activeTriggers.forEach(t => items.push(t.evidence));
+        return items;
+      }
+
+      let lastSnap = null;
+      let lastRes = null;
+
+      function recomputeAll() {
+        const snap = getFormSnapshot();
+        const res = computeAudit(snap);
+        lastSnap = snap;
+        lastRes = res;
+
+        // Show/hide holidays input
+        document.getElementById('holidaysWrap').style.display = snap.dayMode === 'working' ? 'flex' : 'none';
+
+        // Open container guard
+        const guard = document.getElementById('openGuardBanner');
+        guard.classList.toggle('is-visible', snap.isOpen);
+        document.getElementById('openBurnRate').textContent = fmtMoney(res.lastRate) + '/day';
+
+        // Hero Verdict
+        const vBox = document.getElementById('heroVerdictBox');
+        vBox.classList.remove('is-void', 'is-caution', 'is-pass');
+        vBox.classList.add('is-' + res.verdictType);
+        document.getElementById('heroVerdictKicker').textContent = res.verdictKicker;
+        document.getElementById('heroVerdictHeadline').textContent = res.verdictHeadline;
+        document.getElementById('heroVerdictDetail').textContent = res.verdictDetail;
+        document.getElementById('heroMetricVal1').textContent = fmtMoney(res.disputedAmount);
+        document.getElementById('heroMetricVal2').textContent = fmtMoney(res.undisputedAmount);
+
+        // KPIs
+        document.getElementById('kpiLfd').textContent = res.lfdIso;
+        document.getElementById('kpiLfdSub').textContent = snap.dayMode === 'working'
+          ? `${snap.freeDays} working days (excl. wknds/holidays)`
+          : `${snap.freeDays} calendar days`;
+
+        document.getElementById('kpiBillDays').textContent = String(res.billableDays);
+        document.getElementById('kpiBillDaysSub').textContent = snap.isOpen ? 'Open through today (UTC)' : 'Straight calendar days after LFD';
+
+        const kpiRec = document.getElementById('kpiRecomputed');
+        kpiRec.textContent = fmtMoneyShort(res.recomputed);
+        kpiRec.className = 'metric-value ' + (Math.abs(res.variance) > 0.01 ? 'text-amber' : 'text-emerald');
+        document.getElementById('kpiVarianceSub').textContent = `Billed: ${fmtMoneyShort(snap.billedAmount)} · Var: ${res.variance >= 0 ? '+' : ''}${fmtMoney(res.variance)}`;
+
+        const kpiClk = document.getElementById('kpiClock');
+        if (res.issuanceDays === null) {
+          kpiClk.textContent = '—';
+          kpiClk.className = 'metric-value';
+          document.getElementById('kpiClockSub').textContent = `${res.clockLimit}-calendar-day limit`;
+        } else {
+          kpiClk.textContent = `Day ${res.issuanceDays}`;
+          kpiClk.className = 'metric-value ' + (res.isLateIssuance ? 'text-rose' : 'text-emerald');
+          document.getElementById('kpiClockSub').textContent = res.isLateIssuance
+            ? `LATE (>${res.clockLimit}d limit)`
+            : `Timely (≤${res.clockLimit}d limit)`;
+        }
+
+        document.getElementById('valDisputeDeadline').textContent = res.disputeDue;
+        document.getElementById('valResolutionDeadline').textContent = res.resolutionDue;
+
+        document.getElementById('triggersCountPill').textContent = `${res.activeTriggers.length} selected`;
+
+        // Dispute Letter & Evidence
+        const letter = buildDisputeLetter(snap, res);
+        document.getElementById('disputeLetterPre').textContent = letter;
+
+        const evItems = buildEvidenceChecklist(snap, res);
+        document.getElementById('evidenceList').innerHTML = evItems.map(i => `<li>${i}</li>`).join('');
+
+        // Sync Print Sheet
+        document.getElementById('printTitle').textContent = res.isUiia
+          ? 'Formal UIIA Section E.6 Per-Diem Dispute Notice'
+          : 'Formal 46 CFR Part 541 Demurrage & Detention Dispute Notice';
+        document.getElementById('printMeta').innerHTML = `Date: ${formatDateUTC(todayUTC())}<br>Invoice: ${snap.invoiceNo || '—'}<br>Container: ${snap.container || '—'}`;
+        document.getElementById('printSummaryGrid').innerHTML = `
+          <div class="print-kpi"><div class="print-kpi-label">Last Free Day</div><div class="print-kpi-val">${res.lfdIso}</div></div>
+          <div class="print-kpi"><div class="print-kpi-label">Billable Days</div><div class="print-kpi-val">${res.billableDays}</div></div>
+          <div class="print-kpi"><div class="print-kpi-label">Disputed</div><div class="print-kpi-val">${fmtMoney(res.disputedAmount)}</div></div>
+          <div class="print-kpi"><div class="print-kpi-label">Issuance Clock</div><div class="print-kpi-val">${res.issuanceDays === null ? '—' : 'Day ' + res.issuanceDays}</div></div>
+        `;
+        document.getElementById('printLetterBody').textContent = letter;
+        document.getElementById('printEvidenceList').innerHTML = evItems.map(i => `<li>${i}</li>`).join('');
+      }
+
+      /* Bind input events */
+      [
+        'inpContainer', 'inpMbl', 'inpPort', 'inpInvoiceNo', 'inpBillingParty', 'inpBilledParty',
+        'selChargeType', 'inpFreeDays', 'selDayMode', 'inpHolidays', 'inpStartDate', 'inpReturnDate',
+        'chkOpenContainer', 'inpNvoccReceivedDate', 'inpUiiaWindow', 'inpInvoiceDate', 'inpBilledAmount'
+      ].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => {
+          if (id === 'selChargeType') renderChecklist();
+          recomputeAll();
+        });
+        el.addEventListener('change', () => {
+          if (id === 'selChargeType') renderChecklist();
+          recomputeAll();
+        });
+      });
+
+      /* ================= SAMPLE LOADERS ================= */
+      function loadSampleVoid() {
+        document.getElementById('inpContainer').value = 'MSKU4829104';
+        document.getElementById('inpMbl').value = 'MAEU948271604';
+        document.getElementById('inpPort').value = 'Port Newark / APM Terminal';
+        document.getElementById('inpInvoiceNo').value = 'INV-2026-88412';
+        document.getElementById('inpBillingParty').value = 'Maersk Line A/S (Sample)';
+        document.getElementById('inpBilledParty').value = 'Acme Imports LLC';
+        document.getElementById('selChargeType').value = 'Import Demurrage';
+        document.getElementById('inpFreeDays').value = '4';
+        document.getElementById('selDayMode').value = 'working';
+        document.getElementById('inpStartDate').value = '2026-10-05';
+        document.getElementById('inpReturnDate').value = '2026-10-18';
+        document.getElementById('chkOpenContainer').checked = false;
+        document.getElementById('inpInvoiceDate').value = '2026-11-24'; // Day 37 late!
+        document.getElementById('inpBilledAmount').value = '2450';
+        state.tiers = [
+          { from: 1, to: 4, rate: 175 },
+          { from: 5, to: '', rate: 275 }
+        ];
+        initDefaultChecks();
+        state.checks['541_6_d_2'] = 'missing';
+        state.checks['541_6_e_2'] = 'missing';
+        state.triggers = { no_appts: true };
+        renderTiers();
+        renderTriggers();
+        setRegime('fmc_bco');
+        showToast('Loaded sample void invoice (Day 37 late + 2 §541.6 defects).');
+      }
+
+      function loadSampleNvocc() {
+        document.getElementById('inpContainer').value = 'TCLU7194028';
+        document.getElementById('inpMbl').value = 'COSU639104218';
+        document.getElementById('inpPort').value = 'Port of Long Beach / LBCT';
+        document.getElementById('inpInvoiceNo').value = 'NVO-2026-11904';
+        document.getElementById('inpBillingParty').value = 'Pacific Link NVOCC (Sample)';
+        document.getElementById('inpBilledParty').value = 'Apex Home Goods LLC';
+        document.getElementById('selChargeType').value = 'Detention / Per Diem';
+        document.getElementById('inpFreeDays').value = '4';
+        document.getElementById('selDayMode').value = 'working';
+        document.getElementById('inpStartDate').value = '2026-10-01';
+        document.getElementById('inpReturnDate').value = '2026-10-14';
+        document.getElementById('chkOpenContainer').checked = false;
+        document.getElementById('inpNvoccReceivedDate').value = '2026-10-20';
+        document.getElementById('inpInvoiceDate').value = '2026-11-25'; // Day 36 after NVOCC received!
+        document.getElementById('inpBilledAmount').value = '1675';
+        state.tiers = [
+          { from: 1, to: 4, rate: 175 },
+          { from: 5, to: '', rate: 275 }
+        ];
+        initDefaultChecks();
+        state.triggers = {};
+        renderTiers();
+        renderTriggers();
+        setRegime('fmc_nvocc');
+        showToast('Loaded NVOCC Pass-Through sample (§541.7(b) anchor active).');
+      }
+
+      function loadSampleUiia() {
+        document.getElementById('inpContainer').value = 'HLXU5029183';
+        document.getElementById('inpMbl').value = 'HLCU491820341';
+        document.getElementById('inpPort').value = 'Savannah / Garden City Terminal';
+        document.getElementById('inpInvoiceNo').value = 'EP-PD-2026-5501';
+        document.getElementById('inpBillingParty').value = 'Atlantic Equipment Pool (Sample)';
+        document.getElementById('inpBilledParty').value = 'Coastal Drayage LLC';
+        document.getElementById('selChargeType').value = 'Detention / Per Diem';
+        document.getElementById('inpFreeDays').value = '2';
+        document.getElementById('selDayMode').value = 'working';
+        document.getElementById('inpStartDate').value = '2026-10-06';
+        document.getElementById('inpReturnDate').value = '2026-10-13';
+        document.getElementById('chkOpenContainer').checked = false;
+        document.getElementById('inpUiiaWindow').value = '45';
+        document.getElementById('inpInvoiceDate').value = '2026-12-03'; // Day 51 (>45d window)
+        document.getElementById('inpBilledAmount').value = '925';
+        state.tiers = [
+          { from: 1, to: 3, rate: 150 },
+          { from: 4, to: '', rate: 225 }
+        ];
+        initDefaultChecks();
+        state.checks['uiia_rate'] = 'inaccurate';
+        state.triggers = { dual_lockout: true };
+        renderTiers();
+        renderTriggers();
+        setRegime('uiia_motor');
+        showToast('Loaded UIIA Section E.6 contractual dispute sample.');
+      }
+
+      function resetForm() {
+        ['inpContainer', 'inpMbl', 'inpPort', 'inpInvoiceNo', 'inpBillingParty', 'inpBilledParty', 'inpStartDate', 'inpReturnDate', 'inpNvoccReceivedDate', 'inpInvoiceDate', 'inpBilledAmount'].forEach(id => {
+          document.getElementById(id).value = '';
+        });
+        document.getElementById('selChargeType').value = 'Import Demurrage';
+        document.getElementById('inpFreeDays').value = '4';
+        document.getElementById('selDayMode').value = 'working';
+        document.getElementById('chkOpenContainer').checked = false;
+        state.tiers = [{ from: 1, to: 4, rate: 175 }, { from: 5, to: '', rate: 275 }];
+        initDefaultChecks();
+        state.triggers = {};
+        renderTiers();
+        renderTriggers();
+        setRegime('fmc_bco');
+        showToast('Form cleared.');
+      }
+
+      document.getElementById('btnLoadSampleVoid').addEventListener('click', loadSampleVoid);
+      document.getElementById('btnLoadSampleNvocc').addEventListener('click', loadSampleNvocc);
+      document.getElementById('btnLoadSampleUiia').addEventListener('click', loadSampleUiia);
+      document.getElementById('btnReset').addEventListener('click', resetForm);
+
+      /* ================= EXPORTS & LOCAL CASE LOG ================= */
+      function downloadFile(name, content, type) {
+        const blob = new Blob([content], { type });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+      }
+
+      document.getElementById('btnCopyLetter').addEventListener('click', async () => {
+        const text = document.getElementById('disputeLetterPre').textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Dispute email draft copied to clipboard.');
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('Dispute email draft copied.');
+        }
+      });
+
+      document.getElementById('btnPrintPdf').addEventListener('click', () => {
+        window.print();
+      });
+
+      document.getElementById('btnExportJson').addEventListener('click', () => {
+        const snap = getFormSnapshot();
+        downloadFile(`dd-audit-${snap.container || 'case'}.json`, JSON.stringify(snap, null, 2), 'application/json');
+        showToast('JSON case backup downloaded.');
+      });
+
+      document.getElementById('btnImportJson').addEventListener('click', () => {
+        document.getElementById('jsonImportInput').click();
+      });
+
+      document.getElementById('jsonImportInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            applySnapshot(JSON.parse(reader.result));
+            showToast('JSON case backup restored.');
+          } catch (_) {
+            showToast('Invalid JSON backup file.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('btnExportSummaryCsv').addEventListener('click', () => {
+        const s = lastSnap;
+        const r = lastRes;
+        if (!s || !r) return;
+        const row = [
+          s.container, s.mbl, s.invoiceNo, s.regime, s.chargeType,
+          s.startDate, r.lfdIso, s.isOpen ? 'OPEN' : s.returnDate, r.billableDays,
+          r.recomputed.toFixed(2), s.billedAmount.toFixed(2), r.variance.toFixed(2),
+          r.issuanceDays === null ? '' : r.issuanceDays, r.defects.length, r.disputedAmount.toFixed(2), r.verdictHeadline
+        ];
+        const header = ['Container', 'MBL', 'Invoice #', 'Regime', 'Charge Type', 'Start Date', 'LFD', 'Return Date', 'Billable Days', 'Recomputed USD', 'Billed USD', 'Variance USD', 'Issuance Delay Days', 'Defect Count', 'Disputed USD', 'Verdict'];
+        const csv = [header, row].map(arr => arr.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+        downloadFile(`dd-summary-${s.container || 'case'}.csv`, csv, 'text/csv');
+        showToast('Summary CSV exported.');
+      });
+
+      function applySnapshot(s) {
+        document.getElementById('inpContainer').value = s.container || '';
+        document.getElementById('inpMbl').value = s.mbl || '';
+        document.getElementById('inpPort').value = s.port || '';
+        document.getElementById('inpInvoiceNo').value = s.invoiceNo || '';
+        document.getElementById('inpBillingParty').value = s.billingParty || '';
+        document.getElementById('inpBilledParty').value = s.billedParty || '';
+        document.getElementById('selChargeType').value = s.chargeType || 'Import Demurrage';
+        document.getElementById('inpFreeDays').value = s.freeDays ?? 4;
+        document.getElementById('selDayMode').value = s.dayMode || 'working';
+        if (s.holidays) document.getElementById('inpHolidays').value = s.holidays;
+        document.getElementById('inpStartDate').value = s.startDate || '';
+        document.getElementById('inpReturnDate').value = s.returnDate || '';
+        document.getElementById('chkOpenContainer').checked = Boolean(s.isOpen);
+        document.getElementById('inpNvoccReceivedDate').value = s.nvoccReceivedDate || '';
+        document.getElementById('inpUiiaWindow').value = s.uiiaWindow || 45;
+        document.getElementById('inpInvoiceDate').value = s.invoiceDate || '';
+        document.getElementById('inpBilledAmount').value = s.billedAmount ?? '';
+        if (Array.isArray(s.tiers) && s.tiers.length) state.tiers = s.tiers;
+        if (s.checks) state.checks = { ...state.checks, ...s.checks };
+        if (s.triggers) state.triggers = { ...s.triggers };
+        renderTiers();
+        renderTriggers();
+        setRegime(s.regime || 'fmc_bco');
+      }
+
+      function getSavedCases() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) { return []; }
+      }
+
+      function saveCases(list) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 25))); } catch (_) {}
+      }
+
+      function renderCaseLog() {
+        const list = getSavedCases();
+        document.getElementById('caseLogCount').textContent = String(list.length);
+        const wrap = document.getElementById('caseLogList');
+        if (!list.length) {
+          wrap.innerHTML = '<div style="font-size:12px; color:var(--text-dim);">No saved cases yet.</div>';
+          return;
+        }
+        wrap.innerHTML = list.map((c, idx) => `
+          <div class="case-row">
+            <div>
+              <strong class="mono">${c.container || 'Unnamed'}</strong>
+              <span style="color:var(--text-muted); margin-left:6px;">${fmtMoneyShort(c.billedAmount)} · ${c.verdictShort}</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-sm" data-load-case="${idx}">Load</button>
+              <button type="button" class="btn btn-sm btn-danger" data-del-case="${idx}">×</button>
+            </div>
+          </div>
+        `).join('');
+
+        wrap.querySelectorAll('[data-load-case]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const c = getSavedCases()[Number(btn.dataset.loadCase)];
+            if (c && c.snap) {
+              applySnapshot(c.snap);
+              showToast(`Loaded case ${c.container || ''}.`);
+            }
+          });
+        });
+
+        wrap.querySelectorAll('[data-del-case]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const arr = getSavedCases();
+            arr.splice(Number(btn.dataset.delCase), 1);
+            saveCases(arr);
+            renderCaseLog();
+          });
+        });
+      }
+
+      document.getElementById('btnSaveCase').addEventListener('click', () => {
+        if (!lastSnap || !lastRes) return;
+        const arr = getSavedCases();
+        arr.unshift({
+          savedAt: new Date().toISOString(),
+          container: lastSnap.container || 'CONTAINER',
+          billedAmount: lastSnap.billedAmount,
+          verdictShort: lastRes.verdictType === 'void' ? 'VOID' : (lastRes.verdictType === 'caution' ? 'DISPUTE' : 'PASS'),
+          snap: lastSnap
+        });
+        saveCases(arr);
+        renderCaseLog();
+        showToast('Saved locally to browser case log.');
+      });
+
+      /* ================= BATCH CSV IMPORTER ================= */
+      const MAP_FIELDS = [
+        { key: 'container', label: 'Container #', match: ['container', 'cntr', 'equipment'] },
+        { key: 'mbl', label: 'MBL / B/L', match: ['mbl', 'bol', 'bl', 'lading'] },
+        { key: 'regime', label: 'Regime', match: ['regime', 'party'] },
+        { key: 'chargeType', label: 'Charge Type', match: ['charge', 'type'] },
+        { key: 'startDate', label: 'Start Date', match: ['avail', 'start', 'gate out', 'gate-out'] },
+        { key: 'returnDate', label: 'Return Date', match: ['return', 'last accrual', 'gate in', 'gate-in', 'end'] },
+        { key: 'invoiceDate', label: 'Invoice Date', match: ['invoice date', 'inv date', 'issue'] },
+        { key: 'billedAmount', label: 'Billed Amount', match: ['billed', 'amount', 'total', 'invoice amt'] },
+        { key: 'dailyRate', label: 'Daily Rate (opt)', match: ['rate', 'daily'] }
+      ];
+
+      document.getElementById('btnDownloadSampleCsv').addEventListener('click', () => {
+        const sample = [
+          'Container #,MBL,Regime,Charge Type,Availability / Gate-Out Date,Last Accrual / Return Date,Invoice Date,Billed Amount,Daily Rate',
+          'MSKU4829104,MAEU948271604,fmc_bco,Import Demurrage,2026-10-05,2026-10-18,2026-11-24,2450,225',
+          'TCLU7194028,COSU639104218,fmc_bco,Detention / Per Diem,2026-10-01,2026-10-10,2026-10-22,875,175',
+          'HLXU5029183,HLCU491820341,uiia_motor,Detention / Per Diem,2026-10-06,2026-10-13,2026-12-03,925,175'
+        ].join('\n');
+        downloadFile('sample-dd-batch.csv', sample, 'text/csv');
+        showToast('Sample batch CSV downloaded.');
+      });
+
+      document.getElementById('csvFileInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (typeof Papa === 'undefined') {
+          showToast('CSV parser still loading — try again in a moment.');
+          return;
+        }
+        Papa.parse(file, {
+          header: true,
+          skipEmptyLines: true,
+          complete: results => {
+            state.csvRows = results.data || [];
+            state.csvHeaders = results.meta.fields || [];
+            renderCsvMapper();
+            showToast(`Loaded ${state.csvRows.length} rows locally.`);
+          },
+          error: () => showToast('Could not parse CSV file.')
+        });
+      });
+
+      function renderCsvMapper() {
+        const grid = document.getElementById('csvMapperGrid');
+        grid.innerHTML = '';
+        MAP_FIELDS.forEach(f => {
+          const auto = state.csvHeaders.find(h => f.match.some(m => h.toLowerCase().includes(m))) || '';
+          const div = document.createElement('div');
+          div.className = 'field';
+          div.style.marginBottom = '0';
+          div.innerHTML = `
+            <label>${f.label}</label>
+            <select data-map-key="${f.key}">
+              <option value="">— None —</option>
+              ${state.csvHeaders.map(h => `<option value="${h.replace(/"/g, '&quot;')}" ${h === auto ? 'selected' : ''}>${h}</option>`).join('')}
+            </select>
+          `;
+          grid.appendChild(div);
+        });
+        document.getElementById('csvMapperWrap').style.display = 'block';
+      }
+
+      document.getElementById('btnRunBatchAudit').addEventListener('click', () => {
+        const map = {};
+        document.querySelectorAll('[data-map-key]').forEach(sel => { map[sel.dataset.mapKey] = sel.value; });
+        const holidaySet = getHolidaySet();
+        const freeDays = parseInt(document.getElementById('inpFreeDays').value, 10) || 4;
+        const dayMode = document.getElementById('selDayMode').value;
+
+        state.batchResults = state.csvRows.map(r => {
+          const container = map.container ? String(r[map.container] || '').trim() : '';
+          const mbl = map.mbl ? String(r[map.mbl] || '').trim() : '';
+          const rawRegime = map.regime ? String(r[map.regime] || '').trim().toLowerCase() : 'fmc_bco';
+          const regime = rawRegime.includes('uiia') ? 'uiia_motor' : (rawRegime.includes('nvocc') ? 'fmc_nvocc' : 'fmc_bco');
+          const chargeType = map.chargeType ? String(r[map.chargeType] || 'Import Demurrage').trim() : 'Import Demurrage';
+          const startDate = map.startDate ? String(r[map.startDate] || '').trim() : '';
+          const returnDate = map.returnDate ? String(r[map.returnDate] || '').trim() : '';
+          const invoiceDate = map.invoiceDate ? String(r[map.invoiceDate] || '').trim() : '';
+          const billed = map.billedAmount ? (parseFloat(String(r[map.billedAmount] || '0').replace(/[^0-9.-]/g, '')) || 0) : 0;
+          const flatRate = map.dailyRate ? parseFloat(String(r[map.dailyRate] || '').replace(/[^0-9.-]/g, '')) : NaN;
+
+          const lfd = computeLFD(startDate, freeDays, dayMode, holidaySet);
+          const retD = parseDateUTC(returnDate);
+          const invD = parseDateUTC(invoiceDate);
+          const billDays = lfd && retD ? Math.max(0, diffDaysUTC(retD, lfd)) : 0;
+          const tiers = !isNaN(flatRate) && flatRate > 0 ? [{ from: 1, to: '', rate: flatRate }] : state.tiers;
+          const calc = computeTieredCharge(billDays, tiers);
+          const variance = billed - calc.total;
+          const issueDays = invD && retD ? diffDaysUTC(invD, retD) : null;
+          const limit = regime === 'uiia_motor' ? (parseInt(document.getElementById('inpUiiaWindow').value, 10) || 45) : 30;
+          const late = issueDays !== null && issueDays > limit;
+
+          let status = 'PASS';
+          if (late && regime !== 'uiia_motor') status = 'VOID (LATE)';
+          else if (late && regime === 'uiia_motor') status = 'UIIA LATE';
+          else if (Math.abs(variance) > 0.01) status = 'VARIANCE';
+
+          return { container, mbl, regime, chargeType, startDate, returnDate, invoiceDate, lfd: lfd ? formatDateUTC(lfd) : '—', billDays, recomputed: calc.total, billed, variance, issueDays, status, tiers };
+        });
+
+        const tbody = document.getElementById('batchTableBody');
+        tbody.innerHTML = state.batchResults.map((row, idx) => {
+          const bClass = row.status.includes('VOID') ? 'badge-void' : (row.status === 'PASS' ? 'badge-pass' : 'badge-warn');
+          return `
+            <tr>
+              <td class="mono">${row.container || '—'}</td>
+              <td class="mono">${row.mbl || '—'}</td>
+              <td>${row.regime === 'uiia_motor' ? 'UIIA' : (row.regime === 'fmc_nvocc' ? 'NVOCC' : 'FMC BCO')}</td>
+              <td class="mono">${row.lfd}</td>
+              <td class="mono">${row.billDays}</td>
+              <td class="mono">${fmtMoney(row.recomputed)}</td>
+              <td class="mono">${fmtMoney(row.billed)}</td>
+              <td class="mono">${row.variance >= 0 ? '+' : ''}${fmtMoney(row.variance)}</td>
+              <td class="mono">${row.issueDays === null ? '—' : 'Day ' + row.issueDays}</td>
+              <td><span class="badge ${bClass}">${row.status}</span></td>
+              <td><button type="button" class="btn btn-sm" data-load-batch="${idx}">Load</button></td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-load-batch]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const row = state.batchResults[Number(btn.dataset.loadBatch)];
+            if (!row) return;
+            document.getElementById('inpContainer').value = row.container;
+            document.getElementById('inpMbl').value = row.mbl;
+            document.getElementById('selChargeType').value = row.chargeType;
+            document.getElementById('inpStartDate').value = row.startDate;
+            document.getElementById('inpReturnDate').value = row.returnDate;
+            document.getElementById('inpInvoiceDate').value = row.invoiceDate;
+            document.getElementById('inpBilledAmount').value = row.billed;
+            document.getElementById('chkOpenContainer').checked = false;
+            state.tiers = JSON.parse(JSON.stringify(row.tiers));
+            renderTiers();
+            setRegime(row.regime);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`Loaded ${row.container} into main auditor.`);
+          });
+        });
+
+        const lateCount = state.batchResults.filter(r => r.status.includes('LATE')).length;
+        const totalBilled = state.batchResults.reduce((a, b) => a + b.billed, 0);
+        document.getElementById('batchSummaryText').textContent = `${state.batchResults.length} containers · ${lateCount} late-issued · ${fmtMoney(totalBilled)} total billed`;
+        document.getElementById('batchTableWrap').style.display = 'block';
+        document.getElementById('btnExportBatchCsv').disabled = false;
+      });
+
+      document.getElementById('btnExportBatchCsv').addEventListener('click', () => {
+        if (!state.batchResults.length) return;
+        const header = ['Container', 'MBL', 'Regime', 'LFD', 'Billable Days', 'Recomputed USD', 'Billed USD', 'Variance USD', 'Issue Delay Days', 'Status'];
+        const rows = state.batchResults.map(r => [r.container, r.mbl, r.regime, r.lfd, r.billDays, r.recomputed.toFixed(2), r.billed.toFixed(2), r.variance.toFixed(2), r.issueDays ?? '', r.status]);
+        const csv = [header, ...rows].map(arr => arr.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        downloadFile('dd-batch-audit-results.csv', csv, 'text/csv');
+        showToast('Batch audit results CSV exported.');
+      });
+
+      /* ================= BOOT ================= */
+      renderTiers();
+      renderTriggers();
+      renderCaseLog();
+      setRegime('fmc_bco');
+    })();
+  </script>
+</body>
+</html>
