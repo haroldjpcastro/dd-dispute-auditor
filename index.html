@@ -2593,7 +2593,7 @@
             const reasons = [];
             if (isLateIssuance) reasons.push(`${snap.regime === 'fmc_nvocc' ? '§541.7(b)' : '§541.7(a)'} late issuance (Day ${issuanceDays} > 30)`);
             if (defects.length) reasons.push(`${defects.length} §541.6 defect${defects.length > 1 ? 's' : ''}`);
-            const dualNote = variance > 0.01 ? ` (${fmtSignedMoney(variance)} rate/day overcharge even aside from statutory dispute grounds)` : '';
+            const dualNote = variance > 0.01 ? ` (${fmtSignedMoney(variance)} rate/day variance under entered rates even aside from statutory dispute grounds)` : '';
             const missingNote = missingFacts.length ? ` Still review: ${missingFacts.join(', ')}.` : '';
             verdictDetail = `Audit flags: ${reasons.join(' + ')}.${dualNote} Review against governing tariff/contract before disputing full billed amount.${missingNote}`;
             undisputedAmount = 0;
@@ -3289,7 +3289,7 @@
         { key: 'startDate', label: 'Start Date', match: ['avail', 'start', 'gate out', 'gate-out'] },
         { key: 'returnDate', label: 'Return Date', match: ['return', 'last accrual', 'gate in', 'gate-in', 'end'] },
         { key: 'underlyingIssueDate', label: 'Underlying Inv. Issue (NVOCC)', match: ['underlying', 'carrier inv', 'nvocc anchor'] },
-        { key: 'invoiceDate', label: 'Invoice Date', match: ['invoice date', 'inv date', 'issue'] },
+        { key: 'invoiceDate', label: 'Invoice Date', match: ['invoice date', 'inv date', 'invoice issue'] },
         { key: 'billedAmount', label: 'Billed Amount', match: ['billed', 'amount', 'total', 'invoice amt'] },
         { key: 'dailyRate', label: 'Daily Rate (opt)', match: ['rate', 'daily'] }
       ];
@@ -3328,8 +3328,38 @@
       function renderCsvMapper() {
         const grid = document.getElementById('csvMapperGrid');
         grid.textContent = '';
+        const usedHeaders = new Set();
+        const autoMap = {};
+
+        // Pass 1: exact normalized header match first
         MAP_FIELDS.forEach(f => {
-          const auto = state.csvHeaders.find(h => f.match.some(m => h.toLowerCase().includes(m))) || '';
+          const exact = state.csvHeaders.find(h => {
+            if (usedHeaders.has(h)) return false;
+            const norm = h.toLowerCase().trim();
+            return f.match.some(m => norm === m);
+          });
+          if (exact) {
+            autoMap[f.key] = exact;
+            usedHeaders.add(exact);
+          }
+        });
+
+        // Pass 2: substring match without reusing any already-mapped column
+        MAP_FIELDS.forEach(f => {
+          if (autoMap[f.key]) return;
+          const partial = state.csvHeaders.find(h => {
+            if (usedHeaders.has(h)) return false;
+            const norm = h.toLowerCase().trim();
+            return f.match.some(m => norm.includes(m));
+          });
+          if (partial) {
+            autoMap[f.key] = partial;
+            usedHeaders.add(partial);
+          }
+        });
+
+        MAP_FIELDS.forEach(f => {
+          const auto = autoMap[f.key] || '';
           const div = document.createElement('div');
           div.className = 'field';
           div.style.marginBottom = '0';
@@ -3436,7 +3466,16 @@
           loadBtn.className = 'btn btn-sm';
           loadBtn.textContent = 'Load';
           loadBtn.addEventListener('click', () => {
+            // Start with a clean case so fields from any prior demo/case never leak into this row
             state.isSample = false;
+            ['inpPort', 'inpInvoiceNo', 'inpBillingParty', 'inpBilledParty', 'inpNvoccReceivedDate'].forEach(id => {
+              document.getElementById(id).value = '';
+            });
+            document.getElementById('chkOpenContainer').checked = false;
+            state.triggers = {};
+            initDefaultChecks('unreviewed');
+
+            // Populate only fields present in the selected batch row
             document.getElementById('inpContainer').value = row.container;
             document.getElementById('inpMbl').value = row.mbl;
             document.getElementById('selChargeType').value = row.chargeType;
@@ -3445,13 +3484,12 @@
             document.getElementById('inpNvoccReceivedDate').value = row.underlyingIssueDate || '';
             document.getElementById('inpInvoiceDate').value = row.invoiceDate;
             document.getElementById('inpBilledAmount').value = row.billed;
-            document.getElementById('chkOpenContainer').checked = false;
             state.tiers = JSON.parse(JSON.stringify(row.tiers));
-            initDefaultChecks('unreviewed');
             renderTiers();
+            renderTriggers();
             setRegime(row.regime);
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            showToast(`Loaded ${row.container || 'row'} (checklist set to Not Reviewed).`);
+            showToast(`Loaded ${row.container || 'row'} into a clean case (N/R checklist).`);
           });
           actTd.appendChild(loadBtn);
           tr.appendChild(actTd);
